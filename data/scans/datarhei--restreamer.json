@@ -1,0 +1,1 @@
+{"slug":"datarhei--restreamer","repo":"datarhei/restreamer","commit":"fd12aee2a289e9be4fbf45fc1dfa50838cfb149f","branch":"2.x","stackmap":"1.0.1","summary":{"units":0,"apps":0,"services":0,"workers":0,"libraries":0,"datastores":0,"external":0,"edges":0,"languages":[],"deploy":["Docker"],"filesListed":18,"sourceFilesRead":0,"ms":24},"units":[],"tech":[],"edges":[],"warnings":0}

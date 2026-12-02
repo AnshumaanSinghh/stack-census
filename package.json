@@ -1,0 +1,29 @@
+{
+  "name": "stack-census",
+  "version": "1.0.0",
+  "private": true,
+  "description": "What 1,000 open-source apps are built with, measured from their code. Every number links to the line that proves it.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Anshumaan Singh",
+  "homepage": "https://anshumaansinghh.github.io/stack-census/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnshumaanSinghh/stack-census.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "select": "node scripts/select.mjs",
+    "scan": "node scripts/scan.mjs",
+    "analyze": "node scripts/analyze.mjs",
+    "accuracy": "node scripts/accuracy.mjs",
+    "redact": "node scripts/redact.mjs",
+    "submodules": "node scripts/submodules.mjs",
+    "og-image": "node scripts/og-image.mjs",
+    "site": "node scripts/build-site.mjs",
+    "build": "node scripts/analyze.mjs && node scripts/build-site.mjs"
+  }
+}

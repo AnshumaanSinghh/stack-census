@@ -1,0 +1,1117 @@
+{
+ "checked": 1000,
+ "unchecked": [],
+ "apps": [
+  {
+   "slug": "activitywatch--activitywatch",
+   "repo": "ActivityWatch/activitywatch",
+   "paths": [
+    "aw-core",
+    "aw-client",
+    "aw-server",
+    "aw-watcher-afk",
+    "aw-qt",
+    "aw-watcher-window",
+    "aw-server-rust",
+    "aw-watcher-input",
+    "aw-tauri",
+    "awatcher",
+    "aw-notify"
+   ]
+  },
+  {
+   "slug": "alinto--sogo",
+   "repo": "Alinto/sogo",
+   "paths": [
+    "UI/WebServerResources/angular-material"
+   ]
+  },
+  {
+   "slug": "apache--superset",
+   "repo": "apache/superset",
+   "paths": [
+    ".github/actions/pr-lint-action",
+    ".github/actions/cached-dependencies",
+    ".github/actions/github-action-push-to-another-repository"
+   ]
+  },
+  {
+   "slug": "archivesspace--archivesspace",
+   "repo": "archivesspace/archivesspace",
+   "paths": [
+    "docs/slate",
+    "plugins/lcnaf"
+   ]
+  },
+  {
+   "slug": "baldissaramatheus--tasks-md",
+   "repo": "BaldissaraMatheus/Tasks.md",
+   "paths": [
+    "frontend/src/components/Stacks-Editor"
+   ]
+  },
+  {
+   "slug": "belledonnecommunications--flexisip",
+   "repo": "BelledonneCommunications/flexisip",
+   "paths": [
+    "submodules/externals/sofia-sip",
+    "submodules/externals/hiredis",
+    "submodules/externals/xsd",
+    "linphone-sdk"
+   ]
+  },
+  {
+   "slug": "bluecherrydvr--bluecherry-apps",
+   "repo": "bluecherrydvr/bluecherry-apps",
+   "paths": [
+    "misc/libav",
+    "misc/ponvif",
+    "misc/ponvif_ext"
+   ]
+  },
+  {
+   "slug": "chaitin--safeline",
+   "repo": "chaitin/SafeLine",
+   "paths": [
+    "blazehttp",
+    "sdk/traefik-safeline"
+   ]
+  },
+  {
+   "slug": "chnapy--pkvault",
+   "repo": "Chnapy/PKVault",
+   "paths": [
+    "pokeapi/api-data",
+    "pokeapi/sprites"
+   ]
+  },
+  {
+   "slug": "clangen--musikcube",
+   "repo": "clangen/musikcube",
+   "paths": [
+    "src/3rdparty/bin",
+    "src/3rdparty/asio"
+   ]
+  },
+  {
+   "slug": "cloudreve--cloudreve",
+   "repo": "cloudreve/cloudreve",
+   "paths": [
+    "assets"
+   ]
+  },
+  {
+   "slug": "coder--code-server",
+   "repo": "coder/code-server",
+   "paths": [
+    "lib/vscode"
+   ]
+  },
+  {
+   "slug": "composiohq--composio",
+   "repo": "ComposioHQ/composio",
+   "paths": [
+    "ts/vendor/effect",
+    "ts/vendor/clack"
+   ]
+  },
+  {
+   "slug": "daya0576--beaverhabits",
+   "repo": "daya0576/beaverhabits",
+   "paths": [
+    "statics/astro"
+   ]
+  },
+  {
+   "slug": "ddnet--ddnet",
+   "repo": "ddnet/ddnet",
+   "paths": [
+    "ddnet-libs"
+   ]
+  },
+  {
+   "slug": "debiki--talkyard",
+   "repo": "debiki/talkyard",
+   "paths": [
+    "modules/talkyard-docs",
+    "images/web/ty-media",
+    "modules/ty-test-media",
+    "modules/ty-translations",
+    "modules/google-diff-match-patch",
+    "modules/ed-prod-one-test",
+    "modules/ed-versions",
+    "images/web/modules/lua-nginx-module",
+    "images/web/modules/luajit",
+    "images/web/modules/ngx_devel_kit",
+    "images/web/lua-packages/lua-resty-http",
+    "images/web/lua-packages/lua-resty-redis",
+    "images/web/lua-packages/lua-resty-lrucache",
+    "modules/sanitize-html",
+    "modules/gatsby-plugin-ed-comments",
+    "modules/gatsby-starter-blog",
+    "modules/gatsby-starter-blog-ed-comments-0.4.4",
+    "images/fakemail/mailslurper",
+    "modules/talkyard-prod-swarm",
+    "relchans/tyse-v1-dev",
+    "relchans/tyse-v1-regular",
+    "node_modules",
+    "vendors/jars",
+    "images/web/openresty",
+    "images/web/lua-packages/inspect.lua",
+    "images/web/openresty-pkgs",
+    "images/web/node_modules",
+    "images/app/sbt"
+   ]
+  },
+  {
+   "slug": "digi-uw--openelis-global-2",
+   "repo": "DIGI-UW/OpenELIS-Global-2",
+   "paths": [
+    "tools/Liquibase-Outdated",
+    "tools/Password-Migrator",
+    "Consolidated-Server",
+    "hapi-fhir-jpaserver-starter",
+    "dataexport",
+    "tools/openelis-analyzer-bridge",
+    "tools/analyzer-mock-server",
+    "tools/code-qa"
+   ]
+  },
+  {
+   "slug": "docker-mailserver--docker-mailserver",
+   "repo": "docker-mailserver/docker-mailserver",
+   "paths": [
+    "test/bats",
+    "test/helper/bats-support",
+    "test/helper/bats-assert"
+   ]
+  },
+  {
+   "slug": "docmost--docmost",
+   "repo": "docmost/docmost",
+   "paths": [
+    "apps/server/src/ee"
+   ]
+  },
+  {
+   "slug": "domoticz--domoticz",
+   "repo": "domoticz/domoticz",
+   "paths": [
+    "extern/jsoncpp",
+    "extern/minizip",
+    "extern/jwtcpp",
+    "extern/sqlite-amalgamation",
+    "extern/libwebem"
+   ]
+  },
+  {
+   "slug": "ente--ente",
+   "repo": "ente/ente",
+   "paths": [
+    "mobile/apps/auth/assets/simple-icons"
+   ]
+  },
+  {
+   "slug": "ergochat--ergo",
+   "repo": "ergochat/ergo",
+   "paths": [
+    "irctest"
+   ]
+  },
+  {
+   "slug": "esl--mongooseim",
+   "repo": "esl/MongooseIM",
+   "paths": []
+  },
+  {
+   "slug": "ferronweb--ferron",
+   "repo": "ferronweb/ferron",
+   "paths": [
+    "modules/observability-otlp/opentelemetry-proto",
+    "modules/http-basicauth/phc-winner-argon2"
+   ]
+  },
+  {
+   "slug": "flowfuse--flowfuse",
+   "repo": "FlowFuse/flowfuse",
+   "paths": []
+  },
+  {
+   "slug": "forwardemail--forwardemail-net",
+   "repo": "forwardemail/forwardemail.net",
+   "paths": []
+  },
+  {
+   "slug": "frappe--helpdesk",
+   "repo": "frappe/helpdesk",
+   "paths": [
+    "frappe-ui"
+   ]
+  },
+  {
+   "slug": "frappe--hrms",
+   "repo": "frappe/hrms",
+   "paths": [
+    "frappe-ui"
+   ]
+  },
+  {
+   "slug": "fsinfuhh--bitpoll",
+   "repo": "fsinfuhh/Bitpoll",
+   "paths": [
+    "django-simple-csp"
+   ]
+  },
+  {
+   "slug": "gaseous-project--gaseous-server",
+   "repo": "gaseous-project/gaseous-server",
+   "paths": [
+    "docs",
+    "gaseous-server/wwwroot/emulators/EmulatorJS"
+   ]
+  },
+  {
+   "slug": "gerritcodereview--gerrit",
+   "repo": "GerritCodeReview/gerrit",
+   "paths": [
+    "modules/java-prettify",
+    "modules/jgit",
+    "plugins/codemirror-editor",
+    "plugins/commit-message-length-validator",
+    "plugins/delete-project",
+    "plugins/download-commands",
+    "plugins/gitiles",
+    "plugins/hooks",
+    "plugins/plugin-manager",
+    "plugins/replication",
+    "plugins/reviewnotes",
+    "plugins/singleusergroup",
+    "plugins/webhooks",
+    "modules/gitiles"
+   ]
+  },
+  {
+   "slug": "getlago--lago",
+   "repo": "getlago/lago",
+   "paths": [
+    "api",
+    "front"
+   ]
+  },
+  {
+   "slug": "gibbonedu--core",
+   "repo": "GibbonEdu/core",
+   "paths": [
+    "i18n",
+    "resources/build"
+   ]
+  },
+  {
+   "slug": "gitroomhq--postiz-app",
+   "repo": "gitroomhq/postiz-app",
+   "paths": [
+    "libraries/plugins/src/list/public-api"
+   ]
+  },
+  {
+   "slug": "givanz--vvveb",
+   "repo": "givanz/Vvveb",
+   "paths": [
+    "public/themes/landing",
+    "public/themes/blog-default",
+    "public/admin/default",
+    "plugins/contact-form",
+    "public/js/libs/tinymce-dist",
+    "plugins/payment",
+    "plugins/shipping"
+   ]
+  },
+  {
+   "slug": "gravitational--teleport",
+   "repo": "gravitational/teleport",
+   "paths": []
+  },
+  {
+   "slug": "habitrpg--habitica",
+   "repo": "HabitRPG/habitica",
+   "paths": [
+    "habitica-images"
+   ]
+  },
+  {
+   "slug": "haraka--haraka",
+   "repo": "haraka/Haraka",
+   "paths": [
+    ".release"
+   ]
+  },
+  {
+   "slug": "hcengineering--platform",
+   "repo": "hcengineering/platform",
+   "paths": []
+  },
+  {
+   "slug": "heyputer--puter",
+   "repo": "HeyPuter/puter",
+   "paths": []
+  },
+  {
+   "slug": "hoshinosuzumi--chronoframe",
+   "repo": "HoshinoSuzumi/chronoframe",
+   "paths": [
+    "apps/admin"
+   ]
+  },
+  {
+   "slug": "hyphanet--fred",
+   "repo": "hyphanet/fred",
+   "paths": [
+    "contrib"
+   ]
+  },
+  {
+   "slug": "imgproxy--imgproxy",
+   "repo": "imgproxy/imgproxy",
+   "paths": [
+    "testdata/test-images"
+   ]
+  },
+  {
+   "slug": "immich-app--immich",
+   "repo": "immich-app/immich",
+   "paths": [
+    "e2e/test-assets"
+   ]
+  },
+  {
+   "slug": "inducer--relate",
+   "repo": "inducer/relate",
+   "paths": []
+  },
+  {
+   "slug": "intermesh--groupoffice",
+   "repo": "Intermesh/groupoffice",
+   "paths": [
+    "www/views/goui/groupoffice-core",
+    "www/views/goui/goui",
+    "www/go/modules/community/activesync/Z-Push"
+   ]
+  },
+  {
+   "slug": "iobroker--iobroker",
+   "repo": "ioBroker/ioBroker",
+   "paths": [
+    "adapterlist/admin",
+    "adapterlist/amazon-dash",
+    "adapterlist/artnet",
+    "adapterlist/b-control-em",
+    "adapterlist/botvac",
+    "adapterlist/broadlink",
+    "adapterlist/chromecast",
+    "adapterlist/cloud",
+    "adapterlist/cul",
+    "adapterlist/daikin",
+    "adapterlist/discovery",
+    "adapterlist/dwd",
+    "adapterlist/email",
+    "adapterlist/epson_stylus_px830",
+    "adapterlist/fakeroku",
+    "adapterlist/feiertage",
+    "adapterlist/fhem",
+    "adapterlist/find-my-iphone",
+    "adapterlist/flot",
+    "adapterlist/foobar2000",
+    "adapterlist/fritzbox",
+    "adapterlist/fronius",
+    "adapterlist/geofency",
+    "adapterlist/harmony",
+    "adapterlist/hid",
+    "adapterlist/history",
+    "adapterlist/hm-rega",
+    "adapterlist/hm-rpc",
+    "adapterlist/hmm",
+    "adapterlist/homekit",
+    "adapterlist/homepilot",
+    "adapterlist/hue",
+    "adapterlist/ical",
+    "adapterlist/icons-addictive-flavour-png",
+    "adapterlist/icons-fatcow-hosting",
+    "adapterlist/icons-icons8",
+    "adapterlist/icons-material-png",
+    "adapterlist/icons-material-svg",
+    "adapterlist/icons-mfd-png",
+    "adapterlist/icons-mfd-svg",
+    "adapterlist/icons-open-icon-library-png",
+    "adapterlist/icons-ultimate-png",
+    "adapterlist/influxdb",
+    "adapterlist/innogy-smarthome",
+    "adapterlist/javascript",
+    "adapterlist/js-controller",
+    "adapterlist/km200",
+    "adapterlist/knx",
+    "adapterlist/kodi",
+    "adapterlist/landroid",
+    "adapterlist/lgtv",
+    "adapterlist/lightify",
+    "adapterlist/megad",
+    "adapterlist/megadd",
+    "adapterlist/megaesp",
+    "adapterlist/miele",
+    "adapterlist/mihome-vacuum",
+    "adapterlist/mobile",
+    "adapterlist/modbus",
+    "adapterlist/mpd",
+    "adapterlist/mqtt",
+    "adapterlist/mqtt-client",
+    "adapterlist/mysensors",
+    "adapterlist/netatmo",
+    "adapterlist/node-red",
+    "adapterlist/noolite",
+    "adapterlist/nut",
+    "adapterlist/onkyo",
+    "adapterlist/owfs",
+    "adapterlist/owntracks",
+    "adapterlist/parser",
+    "adapterlist/phantomjs",
+    "adapterlist/piface",
+    "adapterlist/pimatic",
+    "adapterlist/ping",
+    "adapterlist/proxy",
+    "adapterlist/pushbullet",
+    "adapterlist/pushover",
+    "adapterlist/pushsafer",
+    "adapterlist/radar",
+    "adapterlist/rflink",
+    "adapterlist/rickshaw",
+    "adapterlist/rpi2",
+    "adapterlist/rwe-smarthome",
+    "adapterlist/s7",
+    "adapterlist/samsung",
+    "adapterlist/sayit",
+    "adapterlist/scenes",
+    "adapterlist/simple-api",
+    "adapterlist/smartmeter",
+    "adapterlist/socketio",
+    "adapterlist/solarwetter",
+    "adapterlist/sonos",
+    "adapterlist/sql",
+    "adapterlist/squeezebox",
+    "adapterlist/starline",
+    "adapterlist/tankerkoenig",
+    "adapterlist/telegram",
+    "adapterlist/terminal",
+    "adapterlist/text2command",
+    "adapterlist/tr-064",
+    "adapterlist/tvspielfilm",
+    "adapterlist/unifi",
+    "adapterlist/upnp",
+    "adapterlist/vcard",
+    "adapterlist/vis",
+    "adapterlist/vis-bars",
+    "adapterlist/vis-canvas-gauges",
+    "adapterlist/vis-colorpicker",
+    "adapterlist/vis-fancyswitch",
+    "adapterlist/vis-google-fonts",
+    "adapterlist/vis-history",
+    "adapterlist/vis-hqwidgets",
+    "adapterlist/vis-jqui-mfd",
+    "adapterlist/vis-justgage",
+    "adapterlist/vis-keyboard",
+    "adapterlist/vis-lcars",
+    "adapterlist/vis-map",
+    "adapterlist/vis-metro",
+    "adapterlist/vis-players",
+    "adapterlist/vis-plumb",
+    "adapterlist/vis-rgraph",
+    "adapterlist/vis-timeandweather",
+    "adapterlist/weatherunderground",
+    "adapterlist/web",
+    "adapterlist/wetty",
+    "adapterlist/wifilight",
+    "adapterlist/wm-bus",
+    "adapterlist/wolf",
+    "adapterlist/xs1",
+    "adapterlist/yahka",
+    "adapterlist/yamaha",
+    "adapterlist/yr",
+    "adapterlist/zwave"
+   ]
+  },
+  {
+   "slug": "iv-org--invidious",
+   "repo": "iv-org/invidious",
+   "paths": [
+    "mocks"
+   ]
+  },
+  {
+   "slug": "jgm--gitit",
+   "repo": "jgm/gitit",
+   "paths": [
+    "website"
+   ]
+  },
+  {
+   "slug": "jmberesford--retrom",
+   "repo": "JMBeresford/retrom",
+   "paths": [
+    "docs"
+   ]
+  },
+  {
+   "slug": "kamailio--kamailio",
+   "repo": "kamailio/kamailio",
+   "paths": [
+    "pkg/docker"
+   ]
+  },
+  {
+   "slug": "leantime--leantime",
+   "repo": "Leantime/leantime",
+   "paths": [
+    "app/Plugins"
+   ]
+  },
+  {
+   "slug": "lemmynet--lemmy",
+   "repo": "LemmyNet/lemmy",
+   "paths": [
+    "crates/email/translations"
+   ]
+  },
+  {
+   "slug": "lissy93--domain-locker",
+   "repo": "lissy93/domain-locker",
+   "paths": [
+    "supabase-server"
+   ]
+  },
+  {
+   "slug": "lycheeorg--lychee",
+   "repo": "LycheeOrg/Lychee",
+   "paths": [
+    "public/Lychee-front"
+   ]
+  },
+  {
+   "slug": "manticoresoftware--manticoresearch",
+   "repo": "manticoresoftware/manticoresearch",
+   "paths": [
+    "mcl"
+   ]
+  },
+  {
+   "slug": "matomo-org--matomo",
+   "repo": "matomo-org/matomo",
+   "paths": [
+    "plugins/SecurityInfo",
+    "plugins/TreemapVisualization",
+    "plugins/VisitorGenerator",
+    "plugins/CustomAlerts",
+    "plugins/TasksTimetable",
+    "plugins/QueuedTracking",
+    "plugins/LogViewer",
+    "plugins/AnonymousPiwikUsageMeasurement",
+    "plugins/Bandwidth",
+    "plugins/LoginLdap",
+    "plugins/MarketingCampaignsReporting",
+    "plugins/TagManager",
+    "plugins/DeviceDetectorCache",
+    "plugins/Provider",
+    "plugins/CustomVariables",
+    "misc/log-analytics",
+    "plugins/Morpheus/icons"
+   ]
+  },
+  {
+   "slug": "mattermost--mattermost",
+   "repo": "mattermost/mattermost",
+   "paths": [
+    "docs/vendor/mattermost-plugin-agents"
+   ]
+  },
+  {
+   "slug": "meeb--tubesync",
+   "repo": "meeb/tubesync",
+   "paths": [
+    "docs/wiki"
+   ]
+  },
+  {
+   "slug": "melmothx--amusewiki",
+   "repo": "melmothx/amusewiki",
+   "paths": [
+    "bootstrap-amw/bootstrap",
+    "bootstrap-amw/bootswatch",
+    "bootstrap-amw/screenfull.js"
+   ]
+  },
+  {
+   "slug": "memtly--memtly-community",
+   "repo": "Memtly/Memtly.Community",
+   "paths": [
+    "Memtly.Core"
+   ]
+  },
+  {
+   "slug": "mindsdb--mindshub",
+   "repo": "mindsdb/mindshub",
+   "paths": [
+    "frontend",
+    "backend/core_api",
+    "backend/core_agent",
+    "backend/data-vault"
+   ]
+  },
+  {
+   "slug": "mintplex-labs--anything-llm",
+   "repo": "Mintplex-Labs/anything-llm",
+   "paths": [
+    "browser-extension",
+    "embed"
+   ]
+  },
+  {
+   "slug": "misskey-dev--misskey",
+   "repo": "misskey-dev/misskey",
+   "paths": []
+  },
+  {
+   "slug": "mudler--localai",
+   "repo": "mudler/LocalAI",
+   "paths": [
+    "docs/themes/hugo-theme-relearn",
+    "backend/rust/kokoros/sources/Kokoros"
+   ]
+  },
+  {
+   "slug": "mumble-voip--mumble",
+   "repo": "mumble-voip/mumble",
+   "paths": [
+    "3rdparty/minhook",
+    "3rdparty/speexdsp",
+    "3rdparty/rnnoise-src",
+    "3rdparty/tracy",
+    "3rdparty/cmake-compiler-flags",
+    "3rdparty/flag-icons"
+   ]
+  },
+  {
+   "slug": "ncarlier--readflow",
+   "repo": "ncarlier/readflow",
+   "paths": [
+    "makefiles",
+    "docs/themes/docdock"
+   ]
+  },
+  {
+   "slug": "nextcloud--server",
+   "repo": "nextcloud/server",
+   "paths": [
+    "3rdparty"
+   ]
+  },
+  {
+   "slug": "nokonoko--uguu",
+   "repo": "nokonoko/Uguu",
+   "paths": []
+  },
+  {
+   "slug": "novuhq--novu",
+   "repo": "novuhq/novu",
+   "paths": [
+    ".source"
+   ]
+  },
+  {
+   "slug": "omeka--omeka",
+   "repo": "omeka/Omeka",
+   "paths": [
+    "plugins/ExhibitBuilder",
+    "plugins/SimplePages",
+    "themes/default",
+    "themes/seasons",
+    "plugins/Coins",
+    "themes/berlin"
+   ]
+  },
+  {
+   "slug": "onlyoffice--documentserver",
+   "repo": "ONLYOFFICE/DocumentServer",
+   "paths": [
+    "core",
+    "core-fonts",
+    "dictionaries",
+    "sdkjs",
+    "server",
+    "web-apps",
+    "sdkjs-plugins/plugin-highlightcode",
+    "sdkjs-plugins/plugin-macros",
+    "sdkjs-plugins/plugin-mendeley",
+    "sdkjs-plugins/plugin-ocr",
+    "sdkjs-plugins/plugin-photoeditor",
+    "sdkjs-plugins/plugin-speech",
+    "sdkjs-plugins/plugin-thesaurus",
+    "sdkjs-plugins/plugin-translator",
+    "sdkjs-plugins/plugin-youtube",
+    "sdkjs-plugins/plugin-zotero",
+    "document-templates",
+    "document-formats"
+   ]
+  },
+  {
+   "slug": "openemr--openemr",
+   "repo": "openemr/openemr",
+   "paths": [
+    "ci/inferno/onc-certification-g10-test-kit",
+    "ci/inferno/inferno-files"
+   ]
+  },
+  {
+   "slug": "opensips--opensips",
+   "repo": "OpenSIPS/opensips",
+   "paths": [
+    "modules/tls_wolfssl/lib/wolfssl",
+    "modules/launch_darkly/lib/cpp-sdks",
+    "modules/http2d/lib/nghttp2"
+   ]
+  },
+  {
+   "slug": "openslides--openslides",
+   "repo": "OpenSlides/OpenSlides",
+   "paths": [
+    "openslides-client",
+    "openslides-backend",
+    "openslides-autoupdate-service",
+    "openslides-auth-service",
+    "openslides-media-service",
+    "openslides-icc-service",
+    "openslides-vote-service",
+    "openslides-proxy",
+    "openslides-search-service",
+    "openslides-projector-service",
+    "lib/openslides-go",
+    "openslides-cli"
+   ]
+  },
+  {
+   "slug": "osm-search--nominatim",
+   "repo": "osm-search/Nominatim",
+   "paths": []
+  },
+  {
+   "slug": "phplist--phplist3",
+   "repo": "phpList/phplist3",
+   "paths": [
+    "public_html/lists/texts",
+    "public_html/lists/admin/help",
+    "public_html/lists/admin/info",
+    "public_html/lists/admin/ui/dressprow"
+   ]
+  },
+  {
+   "slug": "pretix--pretix",
+   "repo": "pretix/pretix",
+   "paths": []
+  },
+  {
+   "slug": "project-osrm--osrm-backend",
+   "repo": "Project-OSRM/osrm-backend",
+   "paths": []
+  },
+  {
+   "slug": "quassel--quassel",
+   "repo": "quassel/quassel",
+   "paths": [
+    "po"
+   ]
+  },
+  {
+   "slug": "redeclipse--base",
+   "repo": "redeclipse/base",
+   "paths": [
+    "data/acerspyro",
+    "data/actors",
+    "data/appleflap",
+    "data/blendbrush",
+    "data/dc",
+    "data/decals",
+    "docs",
+    "data/dziq",
+    "data/elyvisions",
+    "data/fonts",
+    "data/freezurbern",
+    "data/john",
+    "data/jojo",
+    "data/jwin",
+    "data/luckystrike",
+    "data/maps",
+    "data/mixers",
+    "data/mayhem",
+    "data/mikeplus64",
+    "data/misc",
+    "data/molexted",
+    "data/nieb",
+    "data/nobiax",
+    "data/particles",
+    "data/philipk",
+    "data/projectiles",
+    "data/props",
+    "data/q009",
+    "data/skyboxes",
+    "data/snipergoth",
+    "data/sounds",
+    "data/textures",
+    "data/torley",
+    "data/trak",
+    "data/ulukai",
+    "data/unixfreak",
+    "data/unnamed",
+    "data/vanities",
+    "data/vegetation",
+    "data/weapons"
+   ]
+  },
+  {
+   "slug": "retroshare--retroshare",
+   "repo": "RetroShare/RetroShare",
+   "paths": [
+    "supportlibs/restbed",
+    "supportlibs/cmark",
+    "build_scripts/OBS",
+    "supportlibs/udp-discovery-cpp",
+    "supportlibs/rapidjson",
+    "supportlibs/libsam3",
+    "supportlibs/jni.hpp",
+    "openpgpsdk",
+    "libbitdht",
+    "libretroshare",
+    "retroshare-webui",
+    "supportlibs/librnp"
+   ]
+  },
+  {
+   "slug": "ridafkih--keeper-sh",
+   "repo": "ridafkih/keeper.sh",
+   "paths": [
+    ".claude",
+    "infra",
+    "applications/web/seo"
+   ]
+  },
+  {
+   "slug": "rstudio--rstudio",
+   "repo": "rstudio/rstudio",
+   "paths": []
+  },
+  {
+   "slug": "runtipi--runtipi",
+   "repo": "runtipi/runtipi",
+   "paths": [
+    "cli",
+    "docs"
+   ]
+  },
+  {
+   "slug": "sandstorm-io--sandstorm",
+   "repo": "sandstorm-io/sandstorm",
+   "paths": [
+    "deps/capnproto",
+    "deps/ekam",
+    "deps/libseccomp",
+    "deps/libsodium",
+    "deps/node-capnp",
+    "deps/boringssl",
+    "deps/clang"
+   ]
+  },
+  {
+   "slug": "simplex-chat--simplex-chat",
+   "repo": "simplex-chat/simplex-chat",
+   "paths": [
+    "apps/multiplatform/external/nanohttpd/upstream",
+    "apps/simplex-domains"
+   ]
+  },
+  {
+   "slug": "stackstorm--st2",
+   "repo": "StackStorm/st2",
+   "paths": [
+    "st2tests/st2tests/fixtures/packs/test_content_version"
+   ]
+  },
+  {
+   "slug": "standardnotes--app",
+   "repo": "standardnotes/app",
+   "paths": []
+  },
+  {
+   "slug": "stoatchat--self-hosted",
+   "repo": "stoatchat/self-hosted",
+   "paths": [
+    "assets"
+   ]
+  },
+  {
+   "slug": "suitenumerique--docs",
+   "repo": "suitenumerique/docs",
+   "paths": []
+  },
+  {
+   "slug": "sunshinestream--sunshine",
+   "repo": "SunshineStream/Sunshine",
+   "paths": [
+    "packaging/linux/flatpak/deps/flatpak-builder-tools",
+    "third-party/dockle",
+    "third-party/lizardbyte-common"
+   ]
+  },
+  {
+   "slug": "teamhypersomnia--hypersomnia",
+   "repo": "TeamHypersomnia/Hypersomnia",
+   "paths": [
+    "src/3rdparty/polypartition",
+    "src/3rdparty/rectpack2D",
+    "src/3rdparty/openal-soft",
+    "src/3rdparty/lodepng",
+    "src/3rdparty/Catch",
+    "cmake/Introspector-generator",
+    "src/3rdparty/imgui",
+    "src/3rdparty/yojimbo",
+    "src/3rdparty/rapidjson",
+    "src/3rdparty/libdatachannel",
+    "src/3rdparty/datachannel-wasm"
+   ]
+  },
+  {
+   "slug": "theonedev--onedev",
+   "repo": "theonedev/onedev",
+   "paths": [
+    "server-ee"
+   ]
+  },
+  {
+   "slug": "thomaspoignant--go-feature-flag",
+   "repo": "thomaspoignant/go-feature-flag",
+   "paths": [
+    "openfeature/providers/python-provider/wasm-releases"
+   ]
+  },
+  {
+   "slug": "tonyantony300--dashbeam",
+   "repo": "tonyantony300/dashbeam",
+   "paths": [
+    "flatpak/shared-modules"
+   ]
+  },
+  {
+   "slug": "tooljet--tooljet",
+   "repo": "ToolJet/ToolJet",
+   "paths": [
+    "frontend/ee",
+    "server/ee"
+   ]
+  },
+  {
+   "slug": "trailbaseio--trailbase",
+   "repo": "trailbaseio/trailbase",
+   "paths": [
+    "vendor/sqlite-vec",
+    "vendor/rmcp-openapi-minimal"
+   ]
+  },
+  {
+   "slug": "transmission--transmission",
+   "repo": "transmission/transmission",
+   "paths": [
+    "third-party/dht",
+    "third-party/libb64",
+    "third-party/libevent",
+    "third-party/libnatpmp",
+    "third-party/libutp",
+    "third-party/miniupnp",
+    "third-party/googletest",
+    "third-party/utfcpp",
+    "third-party/libdeflate",
+    "third-party/libpsl",
+    "third-party/fmt",
+    "third-party/fast_float",
+    "third-party/wide-integer",
+    "third-party/small",
+    "third-party/rapidjson",
+    "third-party/rpavlik-cmake-modules",
+    "third-party/sigslot"
+   ]
+  },
+  {
+   "slug": "tryghost--ghost",
+   "repo": "TryGhost/Ghost",
+   "paths": [
+    "ghost/content/themes/casper",
+    "ghost/content/themes/source"
+   ]
+  },
+  {
+   "slug": "vrana--adminer",
+   "repo": "vrana/adminer",
+   "paths": [
+    "adminer/static/jush",
+    "conf/JsShrink",
+    "conf/PhpShrink"
+   ]
+  },
+  {
+   "slug": "wabarc--wayback",
+   "repo": "wabarc/wayback",
+   "paths": [
+    "build/aur"
+   ]
+  },
+  {
+   "slug": "weblateorg--weblate",
+   "repo": "WeblateOrg/weblate",
+   "paths": [
+    "scripts/spdx-license-list"
+   ]
+  },
+  {
+   "slug": "wesnoth--wesnoth",
+   "repo": "wesnoth/wesnoth",
+   "paths": [
+    "src/modules/mariadbpp",
+    "src/modules/lua"
+   ]
+  },
+  {
+   "slug": "yusing--godoxy",
+   "repo": "yusing/godoxy",
+   "paths": [
+    "internal/gopsutil",
+    "internal/go-oidc",
+    "goutils",
+    "webui"
+   ]
+  },
+  {
+   "slug": "znc--znc",
+   "repo": "znc/znc",
+   "paths": [
+    "third_party/Csocket",
+    "third_party/googletest",
+    "docker",
+    "third_party/cctz",
+    "third_party/gtest-parallel"
+   ]
+  },
+  {
+   "slug": "zoneminder--zoneminder",
+   "repo": "ZoneMinder/zoneminder",
+   "paths": [
+    "web/api/app/Plugin/Crud",
+    "web/api/app/Plugin/CakePHP-Enum-Behavior",
+    "dep/RtspServer",
+    "dep/CxxUrl"
+   ]
+  }
+ ]
+}

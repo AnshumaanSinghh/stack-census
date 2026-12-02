@@ -1,0 +1,1716 @@
+{
+ "method": "30 apps drawn at random (seed 2026-12) from the 1,000. Three independent checkers verified every finding in the core categories (databases, caches, queues, object storage, search, vector databases, AI, sign-in, email, payments) against the code at the scanned commit, and searched each repository's README, compose files, env templates, manifests and main config for technologies the scan missed. A finding is correct when the app's own runtime code or configuration uses or supports it. Generic protocols (OAuth/OIDC, OpenID, LDAP, SAML, RADIUS) and services an app only reaches through another service are not counted as misses, because the census counts named services.",
+ "checkedAt": "2026-12-02",
+ "seed": "2026-12",
+ "apps": [
+  {
+   "slug": "open-webui--open-webui",
+   "repo": "open-webui/open-webui",
+   "commit": "926f826eaef6179c092a936eede6c7363e425975",
+   "findings": [
+    {
+     "techId": "azure-ai-search",
+     "name": "Azure AI Search",
+     "category": "search",
+     "correct": true,
+     "note": "Offered as a web-search engine (retrieval/web/azure.py, AZURE_AI_SEARCH_* in config.py line 1267)."
+    },
+    {
+     "techId": "azure-blob-storage",
+     "name": "Azure Blob Storage",
+     "category": "storage",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "chroma",
+     "name": "Chroma",
+     "category": "vector",
+     "correct": true,
+     "note": "Default vector store (VECTOR_DB defaults to chroma, config.py line 480)."
+    },
+    {
+     "techId": "elasticsearch",
+     "name": "Elasticsearch",
+     "category": "search",
+     "correct": true,
+     "note": "Used as a vector-store backend (retrieval/vector/dbs/elasticsearch.py), not as a general search engine."
+    },
+    {
+     "techId": "mariadb",
+     "name": "MariaDB",
+     "category": "database",
+     "correct": true,
+     "note": "MariaDB Vector backend (retrieval/vector/dbs/mariadb_vector.py); CHANGELOG line 1501 also says MySQL/MariaDB main databases run on the standard image."
+    },
+    {
+     "techId": "milvus",
+     "name": "Milvus",
+     "category": "vector",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "mysql",
+     "name": "MySQL",
+     "category": "database",
+     "correct": true,
+     "note": "Borderline: PyMySQL is declared but never imported; MySQL works only as a SQLAlchemy DATABASE_URL on the standard image (CHANGELOG.md line 1501). Evidence is dependency-only."
+    },
+    {
+     "techId": "opensearch",
+     "name": "OpenSearch",
+     "category": "search",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "oracle",
+     "name": "Oracle Database",
+     "category": "database",
+     "correct": true,
+     "note": "Oracle 23ai vector backend (retrieval/vector/dbs/oracle23ai.py)."
+    },
+    {
+     "techId": "pgvector",
+     "name": "pgvector",
+     "category": "vector",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "pinecone",
+     "name": "Pinecone",
+     "category": "vector",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "postgresql",
+     "name": "PostgreSQL",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "qdrant",
+     "name": "Qdrant",
+     "category": "vector",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "redis",
+     "name": "Redis",
+     "category": "cache",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "sqlite",
+     "name": "SQLite",
+     "category": "database",
+     "correct": true,
+     "note": "Top evidence (sql.js in SqliteView.svelte) is only a front-end SQLite file viewer; the real use is the default DATABASE_URL sqlite:///.../webui.db (env.py line 261) via aiosqlite."
+    },
+    {
+     "techId": "valkey",
+     "name": "Valkey",
+     "category": "cache",
+     "correct": true,
+     "note": "Supported as a vector-store option (VECTOR_DB=valkey, retrieval/vector/dbs/valkey.py), not used as a cache."
+    },
+    {
+     "techId": "weaviate",
+     "name": "Weaviate",
+     "category": "vector",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "anthropic",
+     "name": "Anthropic",
+     "category": "ai",
+     "correct": true,
+     "note": "Dedicated Anthropic API handling in backend/open_webui/utils/anthropic.py."
+    },
+    {
+     "techId": "deepgram",
+     "name": "Deepgram",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "elevenlabs",
+     "name": "ElevenLabs",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "exa",
+     "name": "Exa",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "firecrawl",
+     "name": "Firecrawl",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "google-gemini",
+     "name": "Google Gemini API",
+     "category": "ai",
+     "correct": true,
+     "note": "Gemini image-generation engine (IMAGES_GEMINI_* in config.py line 1515)."
+    },
+    {
+     "techId": "google-identity",
+     "name": "Google Sign-In",
+     "category": "auth",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "groq",
+     "name": "Groq",
+     "category": "ai",
+     "correct": true,
+     "note": "Borderline: only a preset base URL in the add-connection datalist (OpenAI-compatible connection); no Groq-specific code."
+    },
+    {
+     "techId": "hugging-face",
+     "name": "Hugging Face",
+     "category": "ai",
+     "correct": true,
+     "note": "Downloads embedding/reranker models from the Hugging Face Hub."
+    },
+    {
+     "techId": "microsoft-entra-id",
+     "name": "Microsoft Entra ID",
+     "category": "auth",
+     "correct": true,
+     "note": "MSAL sign-in for the OneDrive picker; backend Microsoft OAuth with tenant ID (config.py line 2632)."
+    },
+    {
+     "techId": "mistral",
+     "name": "Mistral AI",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "ollama",
+     "name": "Ollama",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "openai",
+     "name": "OpenAI",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "openrouter",
+     "name": "OpenRouter",
+     "category": "ai",
+     "correct": true,
+     "note": "Beyond the datalist preset there is OpenRouter-specific code (utils/headers.py line 196, utils/videos/connections.py)."
+    },
+    {
+     "techId": "perplexity",
+     "name": "Perplexity",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "tavily",
+     "name": "Tavily",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "xai",
+     "name": "xAI",
+     "category": "ai",
+     "correct": true,
+     "note": "Borderline: only a preset base URL in the add-connection datalist (OpenAI-compatible connection); no xAI-specific code."
+    }
+   ],
+   "missed": [
+    {
+     "name": "Amazon S3",
+     "category": "storage",
+     "where": "backend/open_webui/storage/provider.py line 106 (S3StorageProvider via boto3); config.py line 159 S3_BUCKET_NAME"
+    },
+    {
+     "name": "Google Cloud Storage",
+     "category": "storage",
+     "where": "backend/open_webui/storage/provider.py lines 39 and 215 (GCSStorageProvider); backend/requirements.txt line 113 google-cloud-storage"
+    },
+    {
+     "name": "Amazon S3 Vectors",
+     "category": "vector",
+     "where": "backend/open_webui/retrieval/vector/dbs/s3vector.py; factory.py VectorType.S3VECTOR; config.py line 804 S3_VECTOR_BUCKET_NAME"
+    },
+    {
+     "name": "openGauss",
+     "category": "database",
+     "where": "backend/open_webui/retrieval/vector/dbs/opengauss.py; config.py line 728 OPENGAUSS_DB_URL"
+    },
+    {
+     "name": "Amazon RDS",
+     "category": "database",
+     "where": "backend/open_webui/internal/db.py line 250 (RDS IAM token auth, DATABASE_ENABLE_IAM_TOKEN_AUTH)"
+    },
+    {
+     "name": "Azure OpenAI",
+     "category": "ai",
+     "where": "backend/open_webui/routers/openai.py line 1051 (azure provider handling); config.py line 1098 RAG_AZURE_OPENAI_BASE_URL"
+    },
+    {
+     "name": "Amazon Bedrock",
+     "category": "ai",
+     "where": "backend/open_webui/utils/aws.py lines 13-42 (SigV4 auth for bedrock-runtime URLs)"
+    },
+    {
+     "name": "Azure AI Speech",
+     "category": "ai",
+     "where": "backend/open_webui/config.py line 1664 AUDIO_TTS_AZURE_SPEECH_REGION; routers/audio/__init__.py"
+    },
+    {
+     "name": "Azure AI Document Intelligence",
+     "category": "ai",
+     "where": "backend/open_webui/config.py line 926 DOCUMENT_INTELLIGENCE_ENDPOINT; requirements.txt azure-ai-documentintelligence"
+    },
+    {
+     "name": "ComfyUI",
+     "category": "ai",
+     "where": "backend/open_webui/config.py line 1375 COMFYUI_BASE_URL; utils/images/comfyui.py"
+    },
+    {
+     "name": "AUTOMATIC1111 Stable Diffusion WebUI",
+     "category": "ai",
+     "where": "backend/open_webui/config.py line 1364 AUTOMATIC1111_BASE_URL; .env.example"
+    },
+    {
+     "name": "GitHub sign-in (OAuth)",
+     "category": "auth",
+     "where": "backend/open_webui/config.py line 2650 GITHUB_CLIENT_ID, OAuth client registered at line 2821"
+    },
+    {
+     "name": "Feishu / Lark sign-in (OAuth)",
+     "category": "auth",
+     "where": "backend/open_webui/config.py line 2689 FEISHU_CLIENT_ID, registered at line 2877"
+    }
+   ]
+  },
+  {
+   "slug": "calcom--cal-diy",
+   "repo": "calcom/cal.diy",
+   "commit": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+   "findings": [
+    {
+     "techId": "amazon-s3",
+     "name": "Amazon S3",
+     "category": "storage",
+     "correct": false,
+     "note": "Evidence is Intercom's messenger script loaded from an s3.amazonaws.com URL in generated HTML, not S3 use. The app has no S3 client. The only S3 link is the optional CAL_VIDEO_BUCKET_* setting in packages/app-store/dailyvideo/lib/VideoApiAdapter.ts, which passes a bucket name to Daily's API so Daily stores recordings there. The app never reads or writes S3 itself (borderline)."
+    },
+    {
+     "techId": "postgresql",
+     "name": "PostgreSQL",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "redis",
+     "name": "Redis",
+     "category": "cache",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "upstash-redis",
+     "name": "Upstash Redis",
+     "category": "cache",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "cloudflare-turnstile",
+     "name": "Cloudflare Turnstile",
+     "category": "auth",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "google-identity",
+     "name": "Google Sign-In",
+     "category": "auth",
+     "correct": true,
+     "note": "Correct claim, weak evidence: all 3 evidence lines come from example-apps/ and packages/testing/. Real support is GoogleProvider in packages/features/auth/lib/next-auth-options.ts lines 316-318 (GOOGLE_LOGIN_ENABLED)."
+    },
+    {
+     "techId": "microsoft-entra-id",
+     "name": "Microsoft Entra ID",
+     "category": "auth",
+     "correct": true,
+     "note": "Evidence is Office 365 calendar/video OAuth against login.microsoftonline.com. Sign-in is also supported through AzureADProvider in packages/features/auth/lib/next-auth-options.ts line 335 (OUTLOOK_LOGIN_ENABLED)."
+    },
+    {
+     "techId": "resend",
+     "name": "Resend",
+     "category": "email",
+     "correct": true,
+     "note": "Used as an SMTP relay (smtp.resend.com) when RESEND_API_KEY is set, packages/lib/serverConfig.ts lines 9-18."
+    },
+    {
+     "techId": "smtp",
+     "name": "SMTP server",
+     "category": "email",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "stripe",
+     "name": "Stripe",
+     "category": "payments",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "PayPal",
+     "category": "payments",
+     "where": "packages/app-store/paypal/lib/Paypal.ts line 18 (api-m.paypal.com), PaymentService.ts"
+    },
+    {
+     "name": "HitPay",
+     "category": "payments",
+     "where": "packages/app-store/hitpay/lib/PaymentService.ts"
+    },
+    {
+     "name": "Alby (Bitcoin Lightning)",
+     "category": "payments",
+     "where": "packages/app-store/alby/lib/PaymentService.ts"
+    },
+    {
+     "name": "BTCPay Server",
+     "category": "payments",
+     "where": "packages/app-store/btcpayserver/lib/PaymentService.ts"
+    },
+    {
+     "name": "SendGrid",
+     "category": "email",
+     "where": "packages/lib/Sendgrid.ts line 1 (@sendgrid/client), packages/app-store/sendgrid; .env.example lines 141-142 and 253 (SENDGRID_API_KEY, SENDGRID_SYNC_API_KEY). Used for contact sync, not for sending mail"
+    }
+   ]
+  },
+  {
+   "slug": "discourse--discourse",
+   "repo": "discourse/discourse",
+   "commit": "38d8dee886441c51e55923258aa6f4970b0d0faa",
+   "findings": [
+    {
+     "techId": "amazon-s3",
+     "name": "Amazon S3",
+     "category": "storage",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "amazon-sns",
+     "name": "Amazon SNS",
+     "category": "queue",
+     "correct": true,
+     "note": "Used at runtime to verify Amazon SES bounce/complaint notifications delivered via SNS (lib/email/sns.rb, WebhooksController#aws). Real use, though it is a notification channel rather than a queue."
+    },
+    {
+     "techId": "firebase",
+     "name": "Firebase",
+     "category": "database",
+     "correct": false,
+     "note": "Only the Hacker News onebox fetching hacker-news.firebaseio.com (HN's public API happens to be hosted on Firebase). Discourse does not use Firebase as a database."
+    },
+    {
+     "techId": "mssql",
+     "name": "Microsoft SQL Server",
+     "category": "database",
+     "correct": false,
+     "note": "tiny_tds is only in the `if ENV[\"IMPORT\"] == \"1\"` Gemfile block used by import scripts that migrate from other forums. Migration tooling, not the app runtime."
+    },
+    {
+     "techId": "mysql",
+     "name": "MySQL",
+     "category": "database",
+     "correct": false,
+     "note": "mysql2 is only in the IMPORT=1 Gemfile block for the forum-import scripts. Discourse itself runs on PostgreSQL only."
+    },
+    {
+     "techId": "postgresql",
+     "name": "PostgreSQL",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "redis",
+     "name": "Redis",
+     "category": "cache",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "sqlite",
+     "name": "SQLite",
+     "category": "database",
+     "correct": false,
+     "note": "sqlite3 is only in the IMPORT=1 block and the optional :generic_import group, both migration tooling. Not used by the running app."
+    },
+    {
+     "techId": "aws-bedrock",
+     "name": "Amazon Bedrock",
+     "category": "ai",
+     "correct": true,
+     "note": "Evidence is the Gemfile only, but plugins/discourse-ai/lib/completions/endpoints/aws_bedrock.rb implements it."
+    },
+    {
+     "techId": "anthropic",
+     "name": "Anthropic",
+     "category": "ai",
+     "correct": true,
+     "note": "Evidence is a seed migration, but endpoints/anthropic.rb implements the provider. The discourse-ai plugin is bundled in core."
+    },
+    {
+     "techId": "cohere",
+     "name": "Cohere",
+     "category": "ai",
+     "correct": true,
+     "note": "Evidence is a seed migration, but endpoints/cohere.rb implements the provider."
+    },
+    {
+     "techId": "openai",
+     "name": "OpenAI",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "openrouter",
+     "name": "OpenRouter",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "stripe",
+     "name": "Stripe",
+     "category": "payments",
+     "correct": true,
+     "note": "Via the bundled discourse-subscriptions plugin."
+    },
+    {
+     "techId": "together-ai",
+     "name": "Together AI",
+     "category": "ai",
+     "correct": true,
+     "note": "Borderline: a built-in AI tool preset (FLUX 1.1 Pro image generation via Together.ai, app/models/ai_tool.rb line 485). It is not an LLM provider option."
+    }
+   ],
+   "missed": [
+    {
+     "name": "pgvector",
+     "category": "vector",
+     "where": "plugins/discourse-ai/db/migrate/20230710171141_enable_pg_vector_extension.rb; lib/embeddings/vector.rb"
+    },
+    {
+     "name": "Google Gemini",
+     "category": "ai",
+     "where": "plugins/discourse-ai/lib/completions/endpoints/gemini.rb; llm.rb provider_names 'google'"
+    },
+    {
+     "name": "Google Vertex AI",
+     "category": "ai",
+     "where": "plugins/discourse-ai/lib/completions/endpoints/google_vertex_ai.rb"
+    },
+    {
+     "name": "Azure OpenAI",
+     "category": "ai",
+     "where": "plugins/discourse-ai/lib/completions/llm.rb provider_names 'azure'; app/models/llm_model.rb line 373"
+    },
+    {
+     "name": "Mistral",
+     "category": "ai",
+     "where": "plugins/discourse-ai/lib/completions/endpoints/mistral.rb"
+    },
+    {
+     "name": "Hugging Face",
+     "category": "ai",
+     "where": "plugins/discourse-ai/lib/completions/endpoints/hugging_face.rb; lib/inference/hugging_face_text_embeddings.rb"
+    },
+    {
+     "name": "Groq",
+     "category": "ai",
+     "where": "plugins/discourse-ai/lib/completions/llm.rb provider_names 'groq'"
+    },
+    {
+     "name": "SambaNova",
+     "category": "ai",
+     "where": "plugins/discourse-ai/lib/completions/endpoints/samba_nova.rb"
+    },
+    {
+     "name": "vLLM",
+     "category": "ai",
+     "where": "plugins/discourse-ai/lib/completions/endpoints/vllm.rb (self-hosted inference server option)"
+    },
+    {
+     "name": "Cloudflare Workers AI",
+     "category": "ai",
+     "where": "plugins/discourse-ai/lib/inference/cloudflare_workers_ai.rb"
+    },
+    {
+     "name": "Black Forest Labs (FLUX)",
+     "category": "ai",
+     "where": "plugins/discourse-ai/app/models/ai_tool.rb line 520 image-generation preset (flux_2_bfl.js)"
+    },
+    {
+     "name": "Google Sign-In",
+     "category": "auth",
+     "where": "lib/auth/google_oauth2_authenticator.rb"
+    },
+    {
+     "name": "GitHub OAuth",
+     "category": "auth",
+     "where": "lib/auth/github_authenticator.rb"
+    },
+    {
+     "name": "Facebook Login",
+     "category": "auth",
+     "where": "lib/auth/facebook_authenticator.rb"
+    },
+    {
+     "name": "X (Twitter) login",
+     "category": "auth",
+     "where": "lib/auth/twitter_authenticator.rb"
+    },
+    {
+     "name": "Discord login",
+     "category": "auth",
+     "where": "lib/auth/discord_authenticator.rb"
+    },
+    {
+     "name": "LinkedIn login",
+     "category": "auth",
+     "where": "lib/auth/linkedin_oidc_authenticator.rb"
+    },
+    {
+     "name": "Sign in with Apple",
+     "category": "auth",
+     "where": "plugins/discourse-apple-auth/plugin.rb line 68"
+    },
+    {
+     "name": "Microsoft (Entra ID) login",
+     "category": "auth",
+     "where": "plugins/discourse-microsoft-auth/plugin.rb line 17"
+    },
+    {
+     "name": "Login with Amazon",
+     "category": "auth",
+     "where": "plugins/discourse-login-with-amazon/plugin.rb line 17"
+    },
+    {
+     "name": "Patreon login",
+     "category": "auth",
+     "where": "plugins/discourse-patreon/plugin.rb lines 152, 203"
+    },
+    {
+     "name": "SMTP server",
+     "category": "email",
+     "where": "config/global_settings.yml line 61 (smtp_address); outbound mail is sent over SMTP"
+    },
+    {
+     "name": "Amazon SES",
+     "category": "email",
+     "where": "app/controllers/webhooks_controller.rb line 184 (#aws bounce handling via SNS)"
+    },
+    {
+     "name": "Mailgun",
+     "category": "email",
+     "where": "app/controllers/webhooks_controller.rb line 15 (bounce webhook)"
+    },
+    {
+     "name": "SendGrid",
+     "category": "email",
+     "where": "app/controllers/webhooks_controller.rb line 21 (bounce webhook)"
+    },
+    {
+     "name": "Mailjet",
+     "category": "email",
+     "where": "app/controllers/webhooks_controller.rb line 52 (bounce webhook)"
+    },
+    {
+     "name": "MailPace",
+     "category": "email",
+     "where": "app/controllers/webhooks_controller.rb line 75 (bounce webhook)"
+    },
+    {
+     "name": "Mandrill",
+     "category": "email",
+     "where": "app/controllers/webhooks_controller.rb line 98 (bounce webhook)"
+    },
+    {
+     "name": "Postmark",
+     "category": "email",
+     "where": "app/controllers/webhooks_controller.rb line 129 (bounce webhook)"
+    },
+    {
+     "name": "SparkPost",
+     "category": "email",
+     "where": "app/controllers/webhooks_controller.rb line 152 (bounce webhook)"
+    }
+   ]
+  },
+  {
+   "slug": "ossrs--srs",
+   "repo": "ossrs/srs",
+   "commit": "38429be57e291f3ab0c4edb74092b238cba0fcfa",
+   "findings": [
+    {
+     "techId": "redis",
+     "name": "Redis",
+     "category": "cache",
+     "correct": true,
+     "note": "Used by the Go proxy (srsx) Redis load balancer, internal/lb/redis.go."
+    }
+   ],
+   "missed": []
+  },
+  {
+   "slug": "lichess-org--lila",
+   "repo": "lichess-org/lila",
+   "commit": "9301f22a542e534cedf648fafae840f7cd808674",
+   "findings": [
+    {
+     "techId": "mongodb",
+     "name": "MongoDB",
+     "category": "database",
+     "correct": true,
+     "note": "Correct claim, weak evidence: both evidence lines are a bin/ maintenance script and its package.json. The real use is ReactiveMongo (project/Dependencies.scala line 81) with conf/base.conf mongodb.uri line 7."
+    },
+    {
+     "techId": "together-ai",
+     "name": "Together AI",
+     "category": "ai",
+     "correct": true,
+     "note": "Evidence is the bin/ublog-automod.mjs script. Runtime use is real too: conf/base.conf line 353 automod.url = https://api.together.xyz/v1/chat/completions, called by modules/report/src/main/Automod.scala line 67."
+    }
+   ],
+   "missed": [
+    {
+     "name": "Redis",
+     "category": "cache",
+     "where": "conf/base.conf lines 380-389 (redis.uri used by socket and fishnet); lettuce-core in project/Dependencies.scala line 25; README line 39"
+    },
+    {
+     "name": "Stripe",
+     "category": "payments",
+     "where": "conf/base.conf line 413 plan.stripe; modules/plan/src/main/StripeClient.scala"
+    },
+    {
+     "name": "PayPal",
+     "category": "payments",
+     "where": "conf/base.conf line 425 plan.payPal; modules/plan/src/main/PayPalClient.scala"
+    },
+    {
+     "name": "SMTP server",
+     "category": "email",
+     "where": "conf/base.conf lines 219-231 mailer.primary host/port; play-mailer in project/Dependencies.scala line 94; modules/mailer/src/main/Mailer.scala"
+    },
+    {
+     "name": "Cloudflare Turnstile",
+     "category": "auth",
+     "where": "conf/base.conf lines 240-244 turnstile; modules/security/src/main/Turnstile.scala"
+    },
+    {
+     "name": "InfluxDB",
+     "category": "database",
+     "where": "conf/base.conf lines 94-96 api.influx_event and 450-453 kamon.influxdb; kamon-influxdb in build.sbt line 66; modules/web/src/main/InfluxEvent.scala. Used for metrics only"
+    }
+   ]
+  },
+  {
+   "slug": "mickael-kerjean--filestash",
+   "repo": "mickael-kerjean/filestash",
+   "commit": "f8b026614643161be867838fe4dee4e1a797c8e4",
+   "findings": [
+    {
+     "techId": "azure-blob-storage",
+     "name": "Azure Blob Storage",
+     "category": "storage",
+     "correct": true,
+     "note": "Borderline: plg_backend_azure registers an 'azure' backend, but it is not in server/plugin/index.go, so it is an optional plugin that is not in the default build."
+    },
+    {
+     "techId": "backblaze-b2",
+     "name": "Backblaze B2",
+     "category": "storage",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "mysql",
+     "name": "MySQL",
+     "category": "database",
+     "correct": true,
+     "note": "The MySQL storage-backend plugin (browse a MySQL database as files), registered in the default build."
+    },
+    {
+     "techId": "postgresql",
+     "name": "PostgreSQL",
+     "category": "database",
+     "correct": true,
+     "note": "The PostgreSQL storage-backend plugin, registered in the default build."
+    },
+    {
+     "techId": "sqlite",
+     "name": "SQLite",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "openai",
+     "name": "OpenAI",
+     "category": "ai",
+     "correct": true,
+     "note": "Borderline: plg_widget_recent's AI search defaults to the OpenAI chat completions endpoint (configurable). The plugin is not in the default plugin/index.go build."
+    },
+    {
+     "techId": "smtp",
+     "name": "SMTP server",
+     "category": "email",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "Amazon S3",
+     "category": "storage",
+     "where": "server/plugin/plg_backend_s3/index.go lines 24, 40 (aws-sdk-go service/s3, Backend.Register(\"s3\")); in the default build; README lists S3"
+    },
+    {
+     "name": "Dropbox",
+     "category": "storage",
+     "where": "server/plugin/plg_backend_dropbox/index.go line 16 (Backend.Register(\"dropbox\"))"
+    },
+    {
+     "name": "Google Drive",
+     "category": "storage",
+     "where": "server/plugin/plg_backend_gdrive/index.go line 26 (google.golang.org/api, Backend.Register(\"gdrive\"))"
+    },
+    {
+     "name": "Storj",
+     "category": "storage",
+     "where": "server/plugin/plg_backend_storj/index.go line 26 (storj.io/uplink)"
+    }
+   ]
+  },
+  {
+   "slug": "imgproxy--imgproxy",
+   "repo": "imgproxy/imgproxy",
+   "commit": "6713ebe247423be348d761ba64cd811489ec7ba2",
+   "findings": [
+    {
+     "techId": "amazon-s3",
+     "name": "Amazon S3",
+     "category": "storage",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "azure-blob-storage",
+     "name": "Azure Blob Storage",
+     "category": "storage",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "google-cloud-storage",
+     "name": "Google Cloud Storage",
+     "category": "storage",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "OpenStack Swift",
+     "category": "storage",
+     "where": "storage/swift/storage.go line 8 (github.com/ncw/swift/v2); go.mod line 33"
+    }
+   ]
+  },
+  {
+   "slug": "technitiumsoftware--dnsserver",
+   "repo": "TechnitiumSoftware/DnsServer",
+   "commit": "6f3aef8afb5030011f08b28e4b1f0b2271fb8b1e",
+   "findings": [
+    {
+     "techId": "mssql",
+     "name": "Microsoft SQL Server",
+     "category": "database",
+     "correct": true,
+     "note": "Optional Query Logs (SQL Server) DNS app, Apps/QueryLogsSqlServerApp/App.cs uses Microsoft.Data.SqlClient. The second evidence line (the docker-compose dns-server image) does not support the claim, but the first one does."
+    },
+    {
+     "techId": "mysql",
+     "name": "MySQL",
+     "category": "database",
+     "correct": true,
+     "note": "Optional Query Logs (MySQL) DNS app; App.cs uses MySqlConnector."
+    },
+    {
+     "techId": "postgresql",
+     "name": "PostgreSQL",
+     "category": "database",
+     "correct": true,
+     "note": "Optional Query Logs (PostgreSQL) DNS app; App.cs uses Npgsql."
+    },
+    {
+     "techId": "sqlite",
+     "name": "SQLite",
+     "category": "database",
+     "correct": true,
+     "note": "Optional Query Logs (Sqlite) DNS app; App.cs uses Microsoft.Data.Sqlite."
+    }
+   ],
+   "missed": []
+  },
+  {
+   "slug": "miniflux--v2",
+   "repo": "miniflux/v2",
+   "commit": "a5ff7e7430ac37b1586fc1497ce640cf74ac258c",
+   "findings": [
+    {
+     "techId": "postgresql",
+     "name": "PostgreSQL",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "google-identity",
+     "name": "Google Sign-In",
+     "category": "auth",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": []
+  },
+  {
+   "slug": "grocy--grocy",
+   "repo": "grocy/grocy",
+   "commit": "9c5de03ff3a9dbbc010f11a58a1ea088d93004f1",
+   "findings": [],
+   "missed": [
+    {
+     "name": "SQLite",
+     "category": "database",
+     "where": "services/DatabaseService.php line 95 (new \\PDO\\Sqlite('sqlite:' ...)); README.md line 53 'PHP 8.5 (with SQLite 3.40+)'"
+    }
+   ]
+  },
+  {
+   "slug": "cryptpad--cryptpad",
+   "repo": "cryptpad/cryptpad",
+   "commit": "f48b74b81d5b43aa396c6a0d6bee008e0985fb2a",
+   "findings": [],
+   "missed": []
+  },
+  {
+   "slug": "dmunozv04--isponsorblocktv",
+   "repo": "dmunozv04/iSponsorBlockTV",
+   "commit": "ecc2ed01e52722c70efa5468dbd1a84f3ca4c638",
+   "findings": [],
+   "missed": []
+  },
+  {
+   "slug": "jarun--buku",
+   "repo": "jarun/buku",
+   "commit": "9ec373084dfaf4cfd1871f3f0ad1403e4b599735",
+   "findings": [],
+   "missed": [
+    {
+     "name": "SQLite",
+     "category": "database",
+     "where": "buku.py line 36 (import sqlite3) and line 575 (sqlite3.connect)"
+    }
+   ]
+  },
+  {
+   "slug": "openmediavault--openmediavault",
+   "repo": "openmediavault/openmediavault",
+   "commit": "bc8336072bca5d385de024615c48a02f141a5337",
+   "findings": [],
+   "missed": [
+    {
+     "name": "SMTP server",
+     "category": "email",
+     "where": "deb/openmediavault/srv/salt/omv/deploy/postfix/files/main.cf.j2 line 44 (relayhost = configured notification SMTP server:port, SASL/TLS); deb/openmediavault/usr/share/openmediavault/engined/rpc/notification.inc"
+    }
+   ]
+  },
+  {
+   "slug": "gotson--komga",
+   "repo": "gotson/komga",
+   "commit": "7d089308e120b39adcb6aca1a50f19bb41494a76",
+   "findings": [
+    {
+     "techId": "sqlite",
+     "name": "SQLite",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "Apache Lucene",
+     "category": "search",
+     "where": "komga/build.gradle.kts (lucene-core, lucene-queryparser); application.yml komga.lucene.data-directory. This is the embedded full-text search engine."
+    },
+    {
+     "name": "GitHub OAuth",
+     "category": "auth",
+     "where": "komga/src/main/kotlin/org/gotson/komga/infrastructure/security/oauth2/GithubOAuth2UserService.kt; KomgaOAuth2UserServiceConfiguration.kt line 37 (registrationId 'github')"
+    }
+   ]
+  },
+  {
+   "slug": "arp242--goatcounter",
+   "repo": "arp242/goatcounter",
+   "commit": "c031008a8d28c85b36708824f23b28957e7ed262",
+   "findings": [
+    {
+     "techId": "postgresql",
+     "name": "PostgreSQL",
+     "category": "database",
+     "correct": true,
+     "note": "Top evidence gctest/gctest.go is a test helper, but PostgreSQL is a real supported backend: cmd/goatcounter/main.go line 24 imports zgo.at/zdb-drivers/pq, compose.yaml runs goatcounter-postgres, README line 117."
+    },
+    {
+     "techId": "sqlite",
+     "name": "SQLite",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "SMTP server",
+     "category": "email",
+     "where": "cmd/goatcounter/serve.go line 111 (-smtp flag) and line 497 (blackmail.NewRelay)"
+    }
+   ]
+  },
+  {
+   "slug": "papra-hq--papra",
+   "repo": "papra-hq/papra",
+   "commit": "38469e23ef7257397db71f7d2f7cc65d7c1b2bb3",
+   "findings": [
+    {
+     "techId": "azure-blob-storage",
+     "name": "Azure Blob Storage",
+     "category": "storage",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "turso",
+     "name": "Turso (libSQL)",
+     "category": "database",
+     "correct": true,
+     "note": "libSQL client, with DATABASE_URL and DATABASE_AUTH_TOKEN so a remote Turso database works. The default is a local SQLite file."
+    },
+    {
+     "techId": "deepseek",
+     "name": "DeepSeek",
+     "category": "ai",
+     "correct": true,
+     "note": "Configured OpenAI-compatible provider in the AI adapter registry."
+    },
+    {
+     "techId": "mistral",
+     "name": "Mistral AI",
+     "category": "ai",
+     "correct": true,
+     "note": "Configured OpenAI-compatible provider in the AI adapter registry."
+    },
+    {
+     "techId": "openai",
+     "name": "OpenAI",
+     "category": "ai",
+     "correct": true,
+     "note": "Configured provider (@tanstack/ai-openai)."
+    },
+    {
+     "techId": "openrouter",
+     "name": "OpenRouter",
+     "category": "ai",
+     "correct": true,
+     "note": "Configured OpenAI-compatible provider in the AI adapter registry."
+    },
+    {
+     "techId": "resend",
+     "name": "Resend",
+     "category": "email",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "smtp",
+     "name": "SMTP server",
+     "category": "email",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "stripe",
+     "name": "Stripe",
+     "category": "payments",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "Amazon S3 (S3-compatible)",
+     "category": "storage",
+     "where": "apps/papra-server/src/modules/storage/drivers/s3/s3.storage-driver.ts line 4 (s3mini client), registered in storage-drivers.registry.ts line 22; s3mini in apps/papra-server/package.json line 93"
+    },
+    {
+     "name": "Anthropic",
+     "category": "ai",
+     "where": "apps/papra-server/src/modules/ai/adapters/anthropic/anthropic.ai-adapters.ts line 3 (@tanstack/ai-anthropic), registered in ai-adapters.registry.ts line 19; package.json line 69"
+    },
+    {
+     "name": "Ollama",
+     "category": "ai",
+     "where": "apps/papra-server/src/modules/ai/adapters/openai-compatible/openai-compatible.providers.ts lines 24-29 (localhost:11434)"
+    },
+    {
+     "name": "LM Studio",
+     "category": "ai",
+     "where": "apps/papra-server/src/modules/ai/adapters/openai-compatible/openai-compatible.providers.ts lines 30-35"
+    },
+    {
+     "name": "vLLM",
+     "category": "ai",
+     "where": "apps/papra-server/src/modules/ai/adapters/openai-compatible/openai-compatible.providers.ts lines 36-41"
+    },
+    {
+     "name": "co/core (cocore.dev)",
+     "category": "ai",
+     "where": "apps/papra-server/src/modules/ai/adapters/openai-compatible/openai-compatible.providers.ts lines 42-46"
+    },
+    {
+     "name": "SQLite",
+     "category": "database",
+     "where": "apps/papra-server/src/modules/app/database/database.config.ts line 9 (default DATABASE_URL file:./db.sqlite, opened with libSQL). Arguably covered by the Turso (libSQL) finding"
+    },
+    {
+     "name": "Google Sign-In",
+     "category": "auth",
+     "where": "apps/papra-server/src/modules/app/auth/auth.services.ts line 122 (better-auth socialProviders.google); auth.config.ts lines 125-143"
+    },
+    {
+     "name": "GitHub OAuth sign-in",
+     "category": "auth",
+     "where": "apps/papra-server/src/modules/app/auth/auth.services.ts line 115 (better-auth socialProviders.github); auth.config.ts lines 105-123"
+    },
+    {
+     "name": "OwlRelay (inbound email)",
+     "category": "email",
+     "where": "apps/papra-server/src/modules/intake-emails/drivers/owlrelay/owlrelay.intake-email-driver.ts line 2 (@owlrelay/api-sdk); package.json line 60"
+    }
+   ]
+  },
+  {
+   "slug": "kozea--radicale",
+   "repo": "Kozea/Radicale",
+   "commit": "2042a17273d338de10b60e2c9a373236916ded00",
+   "findings": [
+    {
+     "techId": "rabbitmq",
+     "name": "RabbitMQ",
+     "category": "queue",
+     "correct": true,
+     "note": "radicale/hook/rabbitmq is a built-in hook type (hook/__init__.py INTERNAL_TYPES), installable as the 'rabbitmq' extra. The second evidence line (the test extra) is weak, but the claim holds."
+    }
+   ],
+   "missed": [
+    {
+     "name": "SMTP server",
+     "category": "email",
+     "where": "radicale/hook/email/__init__.py line 24 (smtplib); built-in hook type 'email' (radicale/hook/__init__.py line 26)"
+    }
+   ]
+  },
+  {
+   "slug": "part-db--part-db-server",
+   "repo": "Part-DB/Part-DB-server",
+   "commit": "aeb70ae55b57bfbf91d4487de5381518690aebf2",
+   "findings": [
+    {
+     "techId": "algolia",
+     "name": "Algolia",
+     "category": "search",
+     "correct": false,
+     "note": "Uses Algolia's open-source autocomplete UI library (@algolia/autocomplete-js) fed by Part-DB's own search endpoint (fetch(url) at line 355); no Algolia search service."
+    },
+    {
+     "techId": "sqlite",
+     "name": "SQLite",
+     "category": "database",
+     "correct": true,
+     "note": "Evidence is compose.dev.yaml (dev tooling), but SQLite is the default DATABASE_URL in .env line 44 and has SQLite-specific code (src/Doctrine/Middleware/SQLiteForeignKeysMiddlewareDriver.php)."
+    },
+    {
+     "techId": "deepgram",
+     "name": "Deepgram",
+     "category": "ai",
+     "correct": false,
+     "note": "Only in config/reference.php, an auto-generated Symfony config-shape reference listing every platform symfony/ai-bundle could configure; the Deepgram bridge is not installed or configured."
+    },
+    {
+     "techId": "elevenlabs",
+     "name": "ElevenLabs",
+     "category": "ai",
+     "correct": false,
+     "note": "Only in auto-generated config/reference.php; the ElevenLabs bridge is not installed or configured."
+    },
+    {
+     "techId": "openai",
+     "name": "OpenAI",
+     "category": "ai",
+     "correct": true,
+     "note": "Borderline: via the 'Generic (OpenAI compatible)' platform; api.openai.com is the suggested base URL in GenericAISettings.php line 55 and docs/usage/ai.md line 39 names OpenAI itself."
+    },
+    {
+     "techId": "smtp",
+     "name": "SMTP server",
+     "category": "email",
+     "correct": true,
+     "note": "symfony/mailer with MAILER_DSN (smtp:// example at .env line 85); PasswordResetManager.php line 84 sends mail."
+    },
+    {
+     "techId": "together-ai",
+     "name": "Together AI",
+     "category": "ai",
+     "correct": false,
+     "note": "Only in auto-generated config/reference.php; the Together bridge is not installed or configured."
+    }
+   ],
+   "missed": [
+    {
+     "name": "MySQL",
+     "category": "database",
+     "where": ".env line 47 (mysql:// DATABASE_URL); README.md lines 57 and 82; src/Doctrine/Middleware/MySQLSSLConnectionMiddlewareDriver.php"
+    },
+    {
+     "name": "MariaDB",
+     "category": "database",
+     "where": "README.md line 82 (MariaDB 10.4+ supported); src/Migration/AbstractMultiPlatformMigration.php"
+    },
+    {
+     "name": "PostgreSQL",
+     "category": "database",
+     "where": "README.md lines 57 and 82; src/Migration/AbstractMultiPlatformMigration.php line 28 (PostgreSQLPlatform)"
+    },
+    {
+     "name": "OpenRouter",
+     "category": "ai",
+     "where": "config/packages/ai_open_router_platform.yaml; composer.json line 99 symfony/ai-open-router-platform; src/Settings/AISettings/OpenRouterSettings.php"
+    },
+    {
+     "name": "Ollama",
+     "category": "ai",
+     "where": "config/packages/ai_ollama_platform.yaml; composer.json line 98 symfony/ai-ollama-platform; src/Settings/AISettings/OllamaSettings.php"
+    },
+    {
+     "name": "LM Studio",
+     "category": "ai",
+     "where": "config/packages/ai_lm_studio_platform.yaml; composer.json line 97 symfony/ai-lm-studio-platform"
+    }
+   ]
+  },
+  {
+   "slug": "root-gg--plik",
+   "repo": "root-gg/plik",
+   "commit": "48ca619f4cfbf32e22e625f1fdd0e998dc82949e",
+   "findings": [
+    {
+     "techId": "google-cloud-storage",
+     "name": "Google Cloud Storage",
+     "category": "storage",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "minio",
+     "name": "MinIO",
+     "category": "storage",
+     "correct": true,
+     "note": "Borderline. Detected from the minio-go client, which is a generic S3 client used for Plik's S3 backend (server/data/s3/s3.go). MinIO is a documented target (server/plikd.cfg lines 124 and 132, default endpoint 127.0.0.1:9000), but the backend is generic S3, so Amazon S3 is the main label that was missed."
+    },
+    {
+     "techId": "sql",
+     "name": "SQL database",
+     "category": "database",
+     "correct": true,
+     "note": "Borderline: correct but generic (gorm). The specific supported databases (SQLite, PostgreSQL, MySQL) were not reported. See missed."
+    }
+   ],
+   "missed": [
+    {
+     "name": "Amazon S3 (S3-compatible)",
+     "category": "storage",
+     "where": "README.md line 27 (storage backends: S3); server/data/s3/s3.go; server/plikd.cfg lines 122-142"
+    },
+    {
+     "name": "OpenStack Swift",
+     "category": "storage",
+     "where": "server/data/swift/swift.go (github.com/ncw/swift, go.mod line 24); README.md line 27; server/plikd.cfg lines 109-113"
+    },
+    {
+     "name": "SQLite",
+     "category": "database",
+     "where": "server/metadata/metadata.go lines 38 and 62-63 (default driver sqlite3); go.mod line 39 gorm.io/driver/sqlite; server/plikd.cfg line 154"
+    },
+    {
+     "name": "PostgreSQL",
+     "category": "database",
+     "where": "server/metadata/metadata.go lines 64-65; go.mod line 38; README.md line 28"
+    },
+    {
+     "name": "MySQL",
+     "category": "database",
+     "where": "server/metadata/metadata.go lines 66-67; go.mod line 37; README.md line 28"
+    },
+    {
+     "name": "Google Sign-In",
+     "category": "auth",
+     "where": "server/handlers/google.go; server/plikd.cfg lines 68-70; README.md line 29"
+    },
+    {
+     "name": "GitHub OAuth sign-in",
+     "category": "auth",
+     "where": "server/handlers/github.go; server/plikd.cfg lines 82-84; README.md line 29"
+    },
+    {
+     "name": "OVH OAuth sign-in",
+     "category": "auth",
+     "where": "server/handlers/ovh.go; server/plikd.cfg lines 71-73; README.md line 29"
+    }
+   ]
+  },
+  {
+   "slug": "ovh--utask",
+   "repo": "ovh/utask",
+   "commit": "8164f7987bbb85708e4fc7b29d41095d6aa303cf",
+   "findings": [
+    {
+     "techId": "postgresql",
+     "name": "PostgreSQL",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "SMTP server",
+     "category": "email",
+     "where": "pkg/plugins/builtin/email/email.go lines 10, 33-35 (gopkg.in/mail.v2, SMTP config); built-in 'email' plugin listed in README line 553"
+    }
+   ]
+  },
+  {
+   "slug": "gerritcodereview--gerrit",
+   "repo": "GerritCodeReview/gerrit",
+   "commit": "c2653fb375add5da502c9d7c1a9910bf6a2839da",
+   "findings": [],
+   "missed": [
+    {
+     "name": "SMTP server",
+     "category": "email",
+     "where": "java/com/google/gerrit/server/mail/send/SmtpEmailSender.java line 409 (AuthSMTPClient)"
+    },
+    {
+     "name": "H2 Database",
+     "category": "database",
+     "where": "java/com/google/gerrit/server/cache/h2/H2CacheImpl.java line 839 (org.h2.Driver, persistent caches); lib/BUILD line 228"
+    },
+    {
+     "name": "Apache Lucene",
+     "category": "search",
+     "where": "java/com/google/gerrit/lucene/ (built-in secondary index); external_deps.lock.json org.apache.lucene:lucene-core"
+    }
+   ]
+  },
+  {
+   "slug": "flyimg--flyimg",
+   "repo": "flyimg/flyimg",
+   "commit": "409ae950ff846b9475c2594b00bde1084f4b4a80",
+   "findings": [
+    {
+     "techId": "amazon-s3",
+     "name": "Amazon S3",
+     "category": "storage",
+     "correct": true,
+     "note": "Evidence is the manifest only, but the runtime use is real: src/Core/StorageProvider/S3StorageProvider.php (Aws\\S3\\S3Client; storage_system: s3 in config/parameters.yml line 53)."
+    },
+    {
+     "techId": "redis",
+     "name": "Redis",
+     "category": "cache",
+     "correct": true,
+     "note": "Evidence is the manifest only, but the runtime use is real: src/Core/RateLimiter/RedisRateLimiter.php (Predis), an optional rate-limit backend (config/parameters.yml lines 113-132)."
+    }
+   ],
+   "missed": []
+  },
+  {
+   "slug": "weewx--weewx",
+   "repo": "weewx/weewx",
+   "commit": "4726e2c714bda6f006c11bad33713a4c773d43cb",
+   "findings": [
+    {
+     "techId": "mysql",
+     "name": "MySQL",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "SQLite",
+     "category": "database",
+     "where": "src/weedb/sqlite.py line 12 (import sqlite3); src/weewx_data/weewx.conf line 458 'database = archive_sqlite' (the default database)"
+    }
+   ]
+  },
+  {
+   "slug": "hascheksolutions--pictshare",
+   "repo": "HaschekSolutions/pictshare",
+   "commit": "aad410bd20aef41a8c6c9ce8e0d382d99ff4f99c",
+   "findings": [],
+   "missed": [
+    {
+     "name": "Redis",
+     "category": "cache",
+     "where": "src/inc/core.php line 1671 (new Redis()); .env.example line 77 REDIS_CACHING; docker/rootfs/start.sh line 98 starts redis-server"
+    },
+    {
+     "name": "Amazon S3",
+     "category": "storage",
+     "where": "src/storage-controllers/s3.controller.php line 17 (new Aws\\S3\\S3Client); src/lib/composer.json line 3 aws/aws-sdk-php; .env.example line 89"
+    }
+   ]
+  },
+  {
+   "slug": "bugzilla--bugzilla",
+   "repo": "bugzilla/bugzilla",
+   "commit": "35b7162b64c29171a6f8a9ae0955a6d8d96373fe",
+   "findings": [
+    {
+     "techId": "mariadb",
+     "name": "MariaDB",
+     "category": "database",
+     "correct": true,
+     "note": "Bugzilla/DB/MariaDB.pm is a real supported driver. The evidence docker-compose.yml is a dev/test setup, but it also shows a MariaDB service."
+    }
+   ],
+   "missed": [
+    {
+     "name": "MySQL",
+     "category": "database",
+     "where": "Bugzilla/DB/Mysql.pm, Bugzilla/DB/Schema/Mysql.pm"
+    },
+    {
+     "name": "PostgreSQL",
+     "category": "database",
+     "where": "Bugzilla/DB/Pg.pm, Bugzilla/DB/Schema/Pg.pm"
+    },
+    {
+     "name": "Oracle Database",
+     "category": "database",
+     "where": "Bugzilla/DB/Oracle.pm, Bugzilla/DB/Schema/Oracle.pm"
+    },
+    {
+     "name": "SQLite",
+     "category": "database",
+     "where": "Bugzilla/DB/Sqlite.pm, Bugzilla/DB/Schema/Sqlite.pm"
+    },
+    {
+     "name": "Memcached",
+     "category": "cache",
+     "where": "Bugzilla/Memcached.pm line 30-34 (memcached_servers param); Cache::Memcached in Bugzilla/Install/Requirements.pm line 418"
+    },
+    {
+     "name": "SMTP server",
+     "category": "email",
+     "where": "Bugzilla/Mailer.pm line 29 (Email::Sender::Transport::SMTP::Persistent) and line 202 (mail_delivery_method SMTP)"
+    }
+   ]
+  },
+  {
+   "slug": "mozilla--fxa",
+   "repo": "mozilla/fxa",
+   "commit": "8605e5131239814dc575dc1fc26caa6530f28990",
+   "findings": [
+    {
+     "techId": "amazon-s3",
+     "name": "Amazon S3",
+     "category": "storage",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "amazon-sns",
+     "name": "Amazon SNS",
+     "category": "queue",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "amazon-sqs",
+     "name": "Amazon SQS",
+     "category": "queue",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "bigquery",
+     "name": "BigQuery",
+     "category": "database",
+     "correct": true,
+     "note": "Optional rate-limit logging (auth-server config rateLimit.bigquery, line 2652)."
+    },
+    {
+     "techId": "firestore",
+     "name": "Cloud Firestore",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "google-pubsub",
+     "name": "Google Cloud Pub/Sub",
+     "category": "queue",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "mssql",
+     "name": "Microsoft SQL Server",
+     "category": "database",
+     "correct": false,
+     "note": "Evidence lines are 'image: fxa-auth-server:build' etc. These are FxA's own images; nothing in the repo uses SQL Server. It looks like a docker-image pattern matching on '-server'."
+    },
+    {
+     "techId": "mysql",
+     "name": "MySQL",
+     "category": "database",
+     "correct": true,
+     "note": "The first evidence line is functional tests, but profile-server and libs/shared/db/mysql use mysql2 at runtime."
+    },
+    {
+     "techId": "redis",
+     "name": "Redis",
+     "category": "cache",
+     "correct": true,
+     "note": "The first two evidence lines are functional tests and the 123done demo RP, but auth-server uses ioredis (config redis, line 753)."
+    },
+    {
+     "techId": "google-identity",
+     "name": "Google Sign-In",
+     "category": "auth",
+     "correct": true,
+     "note": "'Sign in with Google' third-party auth (auth-server config googleAuthConfig)."
+    },
+    {
+     "techId": "paypal",
+     "name": "PayPal",
+     "category": "payments",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "smtp",
+     "name": "SMTP server",
+     "category": "email",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "stripe",
+     "name": "Stripe",
+     "category": "payments",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "Sign in with Apple",
+     "category": "auth",
+     "where": "packages/fxa-auth-server/config/index.ts lines 242-248 (appleAuthConfig, appleid.apple.com)"
+    },
+    {
+     "name": "Amazon SES",
+     "category": "email",
+     "where": "packages/fxa-auth-server/config/index.ts lines 477-489 (SES SMTP connection settings), line 600 (sesConfigurationSet), SQS bounce/complaint queues lines 831-849"
+    },
+    {
+     "name": "Apple App Store in-app purchases",
+     "category": "payments",
+     "where": "packages/fxa-auth-server/config/index.ts line 1025 (subscriptions.appStore); package.json app-store-server-api"
+    },
+    {
+     "name": "Google Play Billing",
+     "category": "payments",
+     "where": "packages/fxa-auth-server/config/index.ts line 1053 (playApiServiceAccount); package.json @googleapis/androidpublisher"
+    }
+   ]
+  },
+  {
+   "slug": "samtv12345--podfetch",
+   "repo": "SamTV12345/PodFetch",
+   "commit": "604ee01cf819f7126f7bdf6982163d3ff11afe23",
+   "findings": [
+    {
+     "techId": "postgresql",
+     "name": "PostgreSQL",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    },
+    {
+     "techId": "sqlite",
+     "name": "SQLite",
+     "category": "database",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "Amazon S3",
+     "category": "storage",
+     "where": "crates/podfetch-storage/src/s3.rs lines 3-4 (rust-s3 Bucket); Cargo.toml line 169 rust-s3; docs/src/S3.md"
+    },
+    {
+     "name": "OpenAI",
+     "category": "ai",
+     "where": "crates/podfetch-transcripts/src/whisper_client.rs (OpenAI-compatible /v1/audio/transcriptions); default model whisper-1 in crates/common-infrastructure/src/config.rs line 68; docs/src/transcripts.md line 64 names https://api.openai.com"
+    }
+   ]
+  },
+  {
+   "slug": "bluecherrydvr--bluecherry-apps",
+   "repo": "bluecherrydvr/bluecherry-apps",
+   "commit": "1353f71c0e89160cc52dd54b17de0d4e0834c297",
+   "findings": [],
+   "missed": [
+    {
+     "name": "MySQL",
+     "category": "database",
+     "where": "lib/bc-db-mysql.cpp lines 28-30 (MySQL C API through mariadb/mysql.h); www/lib/db.php line 75 mysqli_real_connect; installer/v3.sh line 100 default-mysql-server; README.md line 22"
+    },
+    {
+     "name": "MariaDB",
+     "category": "database",
+     "where": "installer/v3.sh lines 85 and 112 (apt install mariadb-server); docs/mysql-mariadb-optimization.md"
+    },
+    {
+     "name": "SQLite",
+     "category": "database",
+     "where": "www/lib/lib.php lines 15 and 170 (PDO sqlite cameras.db); debian/control.in sqlite3 and php-sqlite3"
+    },
+    {
+     "name": "SMTP server",
+     "category": "email",
+     "where": "www/lib/mailer.php lines 347-358 (Swift_SmtpTransport with G_SMTP_HOST/PORT)"
+    }
+   ]
+  },
+  {
+   "slug": "defilantech--llmkube",
+   "repo": "defilantech/LLMKube",
+   "commit": "7fb12cd31109d9a2d603ccd5584c90a1ac34b016",
+   "findings": [
+    {
+     "techId": "anthropic",
+     "name": "Anthropic",
+     "category": "ai",
+     "correct": true,
+     "note": "ModelRouter external provider 'anthropic' with the default URL and x-api-key header (internal/router/backend.go line 841)."
+    },
+    {
+     "techId": "hugging-face",
+     "name": "Hugging Face",
+     "category": "ai",
+     "correct": true,
+     "note": "Pulls models from the Hugging Face Hub (hf:// sources, HF_TOKEN)."
+    },
+    {
+     "techId": "openai",
+     "name": "OpenAI",
+     "category": "ai",
+     "correct": true,
+     "note": ""
+    }
+   ],
+   "missed": [
+    {
+     "name": "Amazon S3",
+     "category": "storage",
+     "where": "internal/controller/source.go line 64 (s3:// model sources); pkg/modelfetch/sigv4.go (hand-rolled SigV4, no SDK)"
+    },
+    {
+     "name": "LiteLLM",
+     "category": "ai",
+     "where": "api/v1alpha1/modelrouter_types.go line 384 (provider enum); internal/controller/router_config_builder.go line 364 (--default-litellm-url)"
+    },
+    {
+     "name": "Ollama",
+     "category": "ai",
+     "where": "pkg/agent/executor_ollama.go (host-agent runtime; self-hosted)"
+    },
+    {
+     "name": "vLLM",
+     "category": "ai",
+     "where": "internal/controller/runtime_vllm.go (in-cluster runtime; self-hosted inference engine)"
+    }
+   ]
+  }
+ ]
+}

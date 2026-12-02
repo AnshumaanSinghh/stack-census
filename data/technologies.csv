@@ -1,0 +1,294 @@
+technology,category,apps,share,declared_only_apps
+PostgreSQL,database,363,0.3630,7
+GitHub API,integrations,344,0.3440,0
+Redis,cache,274,0.2740,8
+SMTP server,email,274,0.2740,3
+SQLite,database,227,0.2270,3
+MySQL,database,198,0.1980,7
+Google APIs (Workspace & more),integrations,192,0.1920,3
+Amazon S3,storage,169,0.1690,4
+OpenAI,ai,150,0.1500,5
+Prometheus,observability,140,0.1400,3
+Google Sign-In,auth,139,0.1390,0
+Sentry,observability,138,0.1380,4
+AWS,cloud,136,0.1360,18
+Stripe,payments,113,0.1130,6
+Slack API,integrations,105,0.1050,1
+Anthropic,ai,88,0.0880,4
+MariaDB,database,81,0.0810,1
+MongoDB,database,72,0.0720,6
+Microsoft Entra ID,auth,69,0.0690,0
+Microsoft SQL Server,database,69,0.0690,1
+Discord API,integrations,67,0.0670,1
+Microsoft Graph,integrations,65,0.0650,1
+OpenRouter,ai,62,0.0620,0
+Telegram Bot API,messaging,62,0.0620,1
+Mailgun,email,57,0.0570,0
+PostHog,analytics,55,0.0550,2
+Cloudflare Turnstile,auth,54,0.0540,0
+Google Analytics,analytics,54,0.0540,1
+Memcached,cache,48,0.0480,5
+SQL database,database,48,0.0480,0
+Azure Blob Storage,storage,46,0.0460,1
+Google Cloud Storage,storage,45,0.0450,6
+MinIO,storage,45,0.0450,3
+Postmark,email,45,0.0450,0
+Amazon SQS,queue,44,0.0440,0
+Elasticsearch,search,43,0.0430,1
+Google Gemini API,ai,42,0.0420,5
+Microsoft Azure,cloud,42,0.0420,8
+Google Maps Platform,cloud,41,0.0410,0
+Twilio,messaging,40,0.0400,1
+SendGrid,email,39,0.0390,1
+X (Twitter) API,integrations,38,0.0380,3
+Mistral AI,ai,37,0.0370,1
+Resend,email,37,0.0370,1
+ClickHouse,database,36,0.0360,2
+Google Cloud,cloud,36,0.0360,5
+DeepSeek,ai,35,0.0350,1
+Firebase,database,35,0.0350,0
+Groq,ai,34,0.0340,2
+Pusher Channels,realtime,34,0.0340,0
+Valkey,cache,32,0.0320,1
+xAI,ai,32,0.0320,1
+Cloudflare API,cloud,31,0.0310,1
+Amazon SES,email,30,0.0300,0
+Meta Graph API,integrations,30,0.0300,0
+Apache Kafka,queue,27,0.0270,3
+RabbitMQ,queue,27,0.0270,3
+Ollama,ai,25,0.0250,1
+Ably,realtime,24,0.0240,0
+Keycloak,auth,23,0.0230,0
+PayPal,payments,23,0.0230,2
+ElevenLabs,ai,22,0.0220,0
+Cohere,ai,21,0.0210,0
+Google reCAPTCHA,auth,21,0.0210,0
+Grafana,observability,21,0.0210,0
+Hugging Face,ai,21,0.0210,1
+Meilisearch,search,21,0.0210,0
+Oracle Database,database,21,0.0210,0
+Datadog,observability,20,0.0200,0
+OpenSearch,search,20,0.0200,0
+hCaptcha,auth,19,0.0190,0
+Azure OpenAI,ai,18,0.0180,2
+Dropbox,integrations,18,0.0180,0
+Linear,integrations,18,0.0180,1
+NATS,queue,18,0.0180,3
+Together AI,ai,18,0.0180,0
+Atlassian (Jira & Confluence),integrations,17,0.0170,1
+Perplexity,ai,17,0.0170,0
+MQTT broker,queue,16,0.0160,4
+Segment,analytics,16,0.0160,1
+AWS Secrets Manager,cloud,15,0.0150,0
+Notion API,integrations,15,0.0150,0
+Amazon Bedrock,ai,14,0.0140,3
+DuckDB,database,14,0.0140,2
+Mapbox,cloud,14,0.0140,0
+Qdrant,vector,14,0.0140,1
+BigQuery,database,13,0.0130,2
+Google Cloud Pub/Sub,queue,13,0.0130,1
+HubSpot,integrations,13,0.0130,0
+Jaeger,observability,13,0.0130,1
+PagerDuty,observability,13,0.0130,0
+Snowflake,database,13,0.0130,3
+Tavily,ai,13,0.0130,0
+Algolia,search,12,0.0120,0
+Amazon RDS,database,12,0.0120,0
+Apple Push Notification service,messaging,12,0.0120,0
+Exa,ai,12,0.0120,0
+Firebase Cloud Messaging,messaging,12,0.0120,0
+New Relic,observability,12,0.0120,0
+Plausible,analytics,12,0.0120,1
+Supabase,database,12,0.0120,0
+Cloudinary,storage,11,0.0110,0
+Firecrawl,ai,11,0.0110,0
+HashiCorp Vault,cloud,11,0.0110,0
+Mailchimp,email,11,0.0110,0
+RustFS,storage,11,0.0110,0
+Apache Cassandra,database,10,0.0100,1
+Fireworks AI,ai,10,0.0100,0
+Salesforce,integrations,10,0.0100,0
+Vercel AI Gateway,ai,10,0.0100,0
+Airtable,integrations,9,0.0090,0
+Amazon DynamoDB,database,9,0.0090,1
+Brevo,email,9,0.0090,0
+Cloudflare R2,storage,9,0.0090,0
+GitLab API,integrations,9,0.0090,2
+LiveKit,realtime,9,0.0090,0
+Paddle,payments,9,0.0090,0
+Vertex AI,ai,9,0.0090,5
+WordPress,cms,9,0.0090,0
+Amazon Kinesis,queue,8,0.0080,1
+Amazon SNS,queue,8,0.0080,1
+Amplitude,analytics,8,0.0080,1
+Auth0,auth,8,0.0080,0
+Azure Key Vault,cloud,8,0.0080,0
+Azure Service Bus,queue,8,0.0080,0
+Cerebras,ai,8,0.0080,0
+Databricks,database,8,0.0080,1
+Deepgram,ai,8,0.0080,0
+Expo Push Notifications,messaging,8,0.0080,0
+Figma API,integrations,8,0.0080,0
+Google Secret Manager,cloud,8,0.0080,2
+InfluxDB,database,8,0.0080,0
+Intercom,integrations,8,0.0080,0
+Langfuse,observability,8,0.0080,0
+Mailjet,email,8,0.0080,0
+Zendesk,integrations,8,0.0080,0
+Zoom,integrations,8,0.0080,0
+Amazon CloudWatch,observability,7,0.0070,1
+Apache Solr,search,7,0.0070,0
+Bird (MessageBird),messaging,7,0.0070,0
+Cloud Firestore,database,7,0.0070,0
+CockroachDB,database,7,0.0070,0
+Loops,email,7,0.0070,0
+Mollie,payments,7,0.0070,0
+Pinecone,vector,7,0.0070,0
+Vercel Analytics,analytics,7,0.0070,0
+Amazon Redshift,database,6,0.0060,1
+Bugsnag,observability,6,0.0060,0
+DigitalOcean,cloud,6,0.0060,2
+Meta Pixel,analytics,6,0.0060,0
+Mixpanel,analytics,6,0.0060,0
+Plivo,messaging,6,0.0060,0
+SeaweedFS,storage,6,0.0060,0
+Umami,analytics,6,0.0060,0
+Weaviate,vector,6,0.0060,0
+Azure AI Search,search,5,0.0050,0
+Box,integrations,5,0.0050,0
+Couchbase,database,5,0.0050,0
+Garage,storage,5,0.0050,0
+Google Cloud SQL,database,5,0.0050,0
+LangSmith,observability,5,0.0050,1
+Lemon Squeezy,payments,5,0.0050,0
+Milvus,vector,5,0.0050,0
+pgvector,vector,5,0.0050,3
+Plaid,integrations,5,0.0050,0
+PocketBase,database,5,0.0050,0
+Razorpay,payments,5,0.0050,0
+Replicate,ai,5,0.0050,0
+RevenueCat,payments,5,0.0050,0
+Temporal,workflow,5,0.0050,1
+Turso (libSQL),database,5,0.0050,0
+Typesense,search,5,0.0050,1
+WhatsApp,messaging,5,0.0050,0
+WorkOS,auth,5,0.0050,0
+Amazon ElastiCache,cache,4,0.0040,0
+Amazon EventBridge,queue,4,0.0040,0
+Better Stack,observability,4,0.0040,0
+Checkout.com,payments,4,0.0040,0
+Chroma,vector,4,0.0040,0
+Cloudflare Workers KV,cache,4,0.0040,0
+Customer.io,email,4,0.0040,1
+Durable Objects,database,4,0.0040,0
+E2B,ai,4,0.0040,0
+Fastly,cloud,4,0.0040,0
+Okta,auth,4,0.0040,0
+PGlite,database,4,0.0040,0
+Polar,payments,4,0.0040,0
+RudderStack,analytics,4,0.0040,1
+Typeform,integrations,4,0.0040,0
+Upstash Redis,cache,4,0.0040,0
+Vonage,messaging,4,0.0040,0
+Amazon Cognito,auth,3,0.0030,1
+Apache Pulsar,queue,3,0.0030,0
+AssemblyAI,ai,3,0.0030,0
+Axiom,observability,3,0.0030,0
+Azure Cosmos DB,database,3,0.0030,0
+Backblaze B2,storage,3,0.0030,1
+Braintree,payments,3,0.0030,0
+Braintrust,observability,3,0.0030,0
+Calendly,integrations,3,0.0030,0
+Cloud Bigtable,database,3,0.0030,0
+Cloud Spanner,database,3,0.0030,1
+DigitalOcean Spaces,storage,3,0.0030,0
+Fathom Analytics,analytics,3,0.0030,0
+Google Cloud Logging,observability,3,0.0030,2
+Klaviyo,email,3,0.0030,0
+LanceDB,vector,3,0.0030,0
+Matomo,analytics,3,0.0030,0
+MSG91,messaging,3,0.0030,0
+Neon,database,3,0.0030,0
+OneSignal,messaging,3,0.0030,0
+PartyKit,realtime,3,0.0030,0
+Rollbar,observability,3,0.0030,1
+Sanity,cms,3,0.0030,0
+Square,payments,3,0.0030,0
+Tinybird,database,3,0.0030,0
+Voyage AI,ai,3,0.0030,0
+Zapier,workflow,3,0.0030,0
+Amazon OpenSearch Service,search,2,0.0020,0
+Apache ActiveMQ,queue,2,0.0020,0
+AppSignal,observability,2,0.0020,0
+Appwrite,database,2,0.0020,0
+Azure Database for PostgreSQL,database,2,0.0020,0
+Azure Queue Storage,queue,2,0.0020,0
+Checkly,observability,2,0.0020,0
+Clerk,auth,2,0.0020,0
+Cloudflare Queues,queue,2,0.0020,0
+Dodo Payments,payments,2,0.0020,0
+Doppler,cloud,2,0.0020,0
+fal,ai,2,0.0020,0
+Flagsmith,flags,2,0.0020,0
+Flutterwave,payments,2,0.0020,0
+Ghost,cms,2,0.0020,0
+Google Cloud Tasks,workflow,2,0.0020,0
+Hasura,database,2,0.0020,0
+Honeybadger,observability,2,0.0020,0
+Honeycomb,observability,2,0.0020,0
+Hotjar,analytics,2,0.0020,0
+Inngest,workflow,2,0.0020,0
+Knock,messaging,2,0.0020,0
+LaunchDarkly,flags,2,0.0020,0
+Microsoft Teams,integrations,2,0.0020,0
+Modal,cloud,2,0.0020,1
+Mux,cloud,2,0.0020,0
+n8n,workflow,2,0.0020,0
+Neo4j,database,2,0.0020,0
+Recurly,payments,2,0.0020,0
+Shopify,integrations,2,0.0020,0
+Statsig,flags,2,0.0020,0
+Trigger.dev,workflow,2,0.0020,0
+Unleash,flags,2,0.0020,0
+Vercel Blob,storage,2,0.0020,0
+Vercel Edge Config,flags,2,0.0020,0
+Vercel Postgres,database,2,0.0020,0
+Adyen,payments,1,0.0010,0
+Agora,realtime,1,0.0010,0
+Amazon MSK,queue,1,0.0010,1
+Azure Cache for Redis,cache,1,0.0010,0
+Azure Event Hubs,queue,1,0.0010,0
+Cashfree Payments,payments,1,0.0010,0
+Chargebee,payments,1,0.0010,0
+Cloudflare D1,database,1,0.0010,0
+Contentful,cms,1,0.0010,1
+Convex,database,1,0.0010,0
+Dagster,workflow,1,0.0010,0
+Daily,realtime,1,0.0010,0
+DataStax Astra DB,vector,1,0.0010,0
+Descope,auth,1,0.0010,0
+Docusign,integrations,1,0.0010,0
+Elastic APM,observability,1,0.0010,0
+Fullstory,analytics,1,0.0010,0
+Helicone,observability,1,0.0010,0
+Logto,auth,1,0.0010,0
+Memorystore,cache,1,0.0010,1
+Microsoft Clarity,analytics,1,0.0010,1
+Paystack,payments,1,0.0010,0
+PlanetScale,database,1,0.0010,1
+Plunk,email,1,0.0010,0
+Prefect,workflow,1,0.0010,0
+RunPod,ai,1,0.0010,0
+ScyllaDB,database,1,0.0010,0
+Split,flags,1,0.0010,0
+Stability AI,ai,1,0.0010,0
+Storyblok,cms,1,0.0010,0
+SuperTokens,auth,1,0.0010,0
+SurrealDB,database,1,0.0010,1
+TimescaleDB,database,1,0.0010,0
+Upstash QStash,workflow,1,0.0010,0
+Upstash Vector,vector,1,0.0010,0
+Vercel KV,cache,1,0.0010,0
+Weights & Biases,observability,1,0.0010,0
+Directus,cms,0,0.0000,1
+turbopuffer,vector,0,0.0000,1

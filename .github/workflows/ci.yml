@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      # Stackmap is only needed for the scanner test; it is skipped when missing.
+      - run: npm install --no-save stackmap-cli@^1.0.1 || echo "stackmap-cli 1.0.1 not available; the scanner test will be skipped"
+      - run: npm test
+      - run: npm run build

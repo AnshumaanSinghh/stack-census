@@ -1,0 +1,1 @@
+{"slug":"ngircd--ngircd","repo":"ngircd/ngircd","commit":"ac04bfa9ac4fe135da32bcb2bc48a2a2da5015ad","branch":"master","stackmap":"1.0.1","summary":{"units":0,"apps":0,"services":0,"workers":0,"libraries":0,"datastores":0,"external":0,"edges":0,"languages":[],"deploy":["Docker"],"filesListed":217,"sourceFilesRead":0,"ms":27},"units":[],"tech":[],"edges":[],"warnings":0}
