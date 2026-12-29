@@ -6,10 +6,10 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CHROME = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => p && fs.existsSync(p));
+const CHROME = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'].find((p) => p && fs.existsSync(p));
 if (!CHROME) {
   console.log('Chrome not found: set CHROME to render the social preview.');
   process.exit(0);
@@ -40,6 +40,6 @@ h1{font-size:68px;line-height:1.05;margin:0;letter-spacing:-1.5px;max-width:980p
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'og-'));
 const file = path.join(tmp, 'og.html');
 fs.writeFileSync(file, html);
-execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,630', `--screenshot=${path.join(ROOT, 'site-assets', 'og.png')}`, `file://${file}`], { stdio: 'ignore' });
+execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,630', `--screenshot=${path.join(ROOT, 'site-assets', 'og.png')}`, pathToFileURL(file).href], { stdio: 'ignore' });
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log('Wrote site-assets/og.png');

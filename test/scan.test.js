@@ -1,6 +1,6 @@
 // The scanner end to end: download a tarball from a local server, extract it, drop
 // symlinks and media, map it with Stackmap in a worker, and write the record and map.
-// Needs Stackmap: the installed stackmap-cli package, a sibling ../stackmap checkout,
+// Needs Stackmap: the installed stackmap-cli package, a sibling ../Stackmap checkout,
 // or STACKMAP=/path/to/stackmap/src/index.js. Skipped when none is available.
 
 import { test } from 'node:test';
@@ -13,6 +13,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+import { removeLinks } from '../src/links.js';
 
 const run = promisify(execFile);
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,27 +23,32 @@ function findStackmap() {
   try {
     return createRequire(import.meta.url).resolve('stackmap-cli');
   } catch {}
-  const sibling = path.resolve(REPO, '..', 'stackmap', 'src', 'index.js');
-  return fs.existsSync(sibling) ? sibling : null;
+  return ['Stackmap', 'stackmap'].map((d) => path.resolve(REPO, '..', d, 'src', 'index.js')).find((f) => fs.existsSync(f)) ?? null;
 }
 const STACKMAP = findStackmap();
 
 test('scan: download, extract safely, map, resume', { skip: STACKMAP ? false : 'Stackmap is not installed' }, async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'census-scan-'));
   const secret = path.join(tmp, 'secret.txt');
-  fs.writeFileSync(secret, 'DATABASE_URL=postgres://do-not-read\n');
+  fs.writeFileSync(secret, 'MEILI_HOST=http://do-not-read:7700\nMONGODB_URI=mongodb://do-not-read/x\n');
   // A small repository: an Express API using PostgreSQL and Redis, a logo, and a symlink out.
   const src = path.join(tmp, 'demo-abc123');
   fs.mkdirSync(path.join(src, 'api'), { recursive: true });
   fs.writeFileSync(path.join(src, 'api', 'package.json'), JSON.stringify({ name: 'api', dependencies: { express: '^5.0.0', pg: '^8.0.0', redis: '^5.0.0' } }));
   fs.writeFileSync(path.join(src, 'api', 'server.js'), "import express from 'express';\nimport pg from 'pg';\nimport { createClient } from 'redis';\nexpress().listen(3000);\n");
   fs.writeFileSync(path.join(src, 'logo.png'), Buffer.alloc(2048, 1));
-  fs.symlinkSync(secret, path.join(src, '.env.example'));
   // The repository's own Stackmap config must be ignored: it tries to inject a fake
   // technology with a hostile id and to hide PostgreSQL.
   fs.writeFileSync(path.join(src, '.stackmap.json'), JSON.stringify({ hide: ['PostgreSQL'], technologies: [{ id: '../x"><script>alert(1)</script>', name: 'Evil', category: 'ai', kind: 'external', npm: ['express'] }] }));
   const tgz = path.join(tmp, 'repo.tgz');
-  execFileSync('tar', ['-czf', tgz, '-C', tmp, 'demo-abc123']);
+  // Pack it with git, so the archive holds a symlink even where this account may not create one (Windows).
+  const git = (args, input) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: src, encoding: 'utf8', input, stdio: ['pipe', 'pipe', 'pipe'] }).trim();
+  git(['init', '-q']);
+  git(['add', '-A']);
+  const target = git(['hash-object', '-w', '--stdin'], secret.replaceAll('\\', '/'));
+  git(['update-index', '--add', '--cacheinfo', `120000,${target},api/.env.example`]);
+  git(['commit', '-qm', 'demo']);
+  git(['archive', '--format=tar.gz', '--prefix=demo-abc123/', '-o', tgz, 'HEAD']);
 
   let downloads = 0;
   const server = http.createServer((req, res) => {
@@ -66,7 +72,7 @@ test('scan: download, extract safely, map, resume', { skip: STACKMAP ? false : '
     { slug: 'o--gone', name: 'Gone', repo: 'o/gone', commit: 'def456', branch: 'main', rank: 2 },
   ];
   fs.writeFileSync(path.join(dir, 'data', 'sample.json'), JSON.stringify({ apps }));
-  const env = { ...process.env, CODELOAD_URL: base, STACKMAP, TMPDIR: tmp };
+  const env = { ...process.env, CODELOAD_URL: base, STACKMAP, TMPDIR: tmp, TEMP: tmp, TMP: tmp };
   try {
     const r = await run(process.execPath, ['scripts/scan.mjs', '--jobs', '2'], { cwd: dir, env });
     assert.match(r.stdout, /2 to scan/);
@@ -76,7 +82,7 @@ test('scan: download, extract safely, map, resume', { skip: STACKMAP ? false : '
     assert.equal(rec.repo, 'o/demo');
     const names = rec.tech.map((t) => t.name).sort();
     assert.ok(names.includes('PostgreSQL') && names.includes('Redis'), names.join(', '));
-    assert.ok(!JSON.stringify(rec).includes('do-not-read'), 'the symlink target was never read');
+    assert.ok(!names.includes('MongoDB') && !names.includes('Meilisearch') && !JSON.stringify(rec).includes('do-not-read'), 'the symlink target was never read');
     assert.ok(!JSON.stringify(rec).includes('Evil') && !JSON.stringify(rec).includes('<script>'), 'the repository config was not applied');
     assert.match(fs.readFileSync(path.join(dir, 'data', 'maps', 'o--demo.svg'), 'utf8'), /^<svg/);
     const gone = JSON.parse(fs.readFileSync(path.join(dir, 'data', 'scans', 'o--gone.json'), 'utf8'));
@@ -92,6 +98,26 @@ test('scan: download, extract safely, map, resume', { skip: STACKMAP ? false : '
     assert.match(retry.stdout, /1 to scan/);
   } finally {
     await new Promise((r) => server.close(r));
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('removeLinks deletes links to files and folders, at any depth, and never what they point to', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'census-links-'));
+  try {
+    const outside = path.join(tmp, 'outside');
+    const repo = path.join(tmp, 'repo');
+    fs.mkdirSync(outside);
+    fs.mkdirSync(path.join(repo, 'a', 'b'), { recursive: true });
+    fs.writeFileSync(path.join(outside, 'keep.txt'), 'keep\n');
+    fs.writeFileSync(path.join(repo, 'a', 'code.js'), '1;\n');
+    // On Windows a junction needs no privilege; elsewhere the type is ignored.
+    fs.symlinkSync(outside, path.join(repo, 'a', 'b', 'link'), 'junction');
+    removeLinks(repo);
+    assert.deepEqual(fs.readdirSync(path.join(repo, 'a', 'b')), []);
+    assert.ok(fs.existsSync(path.join(repo, 'a', 'code.js')));
+    assert.equal(fs.readFileSync(path.join(outside, 'keep.txt'), 'utf8'), 'keep\n');
+  } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });

@@ -79,7 +79,8 @@ async function downloadList(commit) {
   if (!res.ok) throw new Error(`Download failed: ${res.status}`);
   const tgz = path.join(CACHE, 'list.tgz');
   fs.writeFileSync(tgz, Buffer.from(await res.arrayBuffer()));
-  execFileSync('tar', ['-xzf', tgz, '-C', dir, '--strip-components', '1']);
+  // Relative names: GNU tar (first on the PATH in Git Bash) reads "C:\..." as a remote host.
+  execFileSync('tar', ['-xzf', path.basename(tgz), '-C', path.basename(dir), '--strip-components', '1'], { cwd: CACHE });
   fs.rmSync(tgz);
   return dir;
 }

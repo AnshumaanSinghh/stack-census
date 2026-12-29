@@ -213,9 +213,12 @@ ${accuracy}
 <pre><code>git clone https://github.com/AnshumaanSinghh/stack-census
 cd stack-census
 npm install --no-save stackmap-cli@1.0.1
+npm run build       # recount from the published scans: data/census.json and the site in dist/
+
+# Start over with today's stars and commits. This replaces the published sample and scans.
 npm run select      # rebuild the sample (needs a GitHub token)
 npm run scan        # download and map every app (resumable)
-npm run build       # data/census.json and the site in dist/</code></pre>`;
+npm run build</code></pre>`;
   return page({ title: 'Methodology · Stack Census', description: 'How the Stack Census picked its apps, mapped them from code, and checked its accuracy.', body, canonical: `${SITE}methodology.html`, active: 'method' });
 }
 

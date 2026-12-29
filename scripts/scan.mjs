@@ -10,13 +10,14 @@
 //
 // Without STACKMAP it uses the installed `stackmap-cli` package (1.0.1 or later).
 
-import { spawn, spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
+import { removeLinks } from '../src/links.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCANS = path.join(ROOT, 'data', 'scans');
@@ -48,6 +49,11 @@ const EXCLUDE = [
 ];
 
 const BENIGN_TAR = /Failed to restore metadata|File exists|Error exit delayed from previous errors|Removing leading|Path contains '\.\.'|Can't create '.*': File exists/;
+// Windows: symlinks this account may not create (they are deleted before the scan anyway), and names Windows cannot hold.
+const BENIGN_TAR_WINDOWS = /Can't create '.*': Invalid argument/;
+// Windows: always its own bsdtar. The GNU tar in Git Bash replaces a symlink with a copy of the file it
+// points to, so a repository could pull files from this machine into the census.
+const TAR = process.platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe') : 'tar';
 
 const sample = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'sample.json'), 'utf8'));
 fs.mkdirSync(SCANS, { recursive: true });
@@ -85,7 +91,7 @@ async function download(app, dir) {
       // bsdtar exits 1 when it skips entries it refuses (absolute paths, "..") or that collide on
       // a case-insensitive disk. Those are fine; anything else (a full disk, a corrupt archive)
       // fails the app so it is retried, instead of recording a partial repository.
-      const serious = stderr.split('\n').filter((l) => l.trim() && !BENIGN_TAR.test(l));
+      const serious = stderr.split('\n').filter((l) => l.trim() && !BENIGN_TAR.test(l) && !(process.platform === 'win32' && BENIGN_TAR_WINDOWS.test(l)));
       if (code !== 0 && (serious.length || fs.readdirSync(dir).length === 0)) throw new Error(`tar ${code}: ${(serious[0] ?? stderr).slice(0, 200)}`);
       return bytes;
     } finally {
@@ -97,19 +103,15 @@ async function download(app, dir) {
 }
 
 function extract(tgz, dir) {
-  return new Promise((resolve) => {
-    const tar = spawn('tar', ['-xzf', tgz, '-C', dir, '--strip-components', '1', ...EXCLUDE.flatMap((p) => ['--exclude', p])], {
+  return new Promise((resolve, reject) => {
+    const tar = spawn(TAR, ['-xzf', tgz, '-C', dir, '--strip-components', '1', ...EXCLUDE.flatMap((p) => ['--exclude', p])], {
       stdio: ['ignore', 'ignore', 'pipe'],
     });
+    tar.on('error', reject);
     let stderr = '';
     tar.stderr.on('data', (d) => (stderr += d));
     tar.on('close', (code) => resolve({ code, stderr }));
   });
-}
-
-function removeLinks(dir) {
-  // Symlinks in a repository may point anywhere on this machine: delete them before scanning.
-  spawnSync('find', [dir, '-type', 'l', '-delete']);
 }
 
 function runWorker(app, dir) {

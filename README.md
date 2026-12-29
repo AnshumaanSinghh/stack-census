@@ -2,13 +2,13 @@
 
 **What 1,000 open-source apps are built with, measured from their code.**
 
-The 1,000 most-starred self-hostable apps on GitHub, from n8n and Immich to Home Assistant, each mapped from its source code with [Stackmap](https://github.com/AnshumaanSinghh/Stackmap). Not a survey of what people say they use: every number links to the file and line that proves it.
+The 1,000 most-starred self-hostable apps on GitHub, from n8n and Immich to Home Assistant, each mapped from its source code with [Stackmap](https://github.com/AnshumaanSinghh/Stackmap). Not a survey of what people say they use: every count links to the file and line behind it.
 
 **Explore it:** https://anshumaansinghh.github.io/stack-census/
 
 ## Findings (December 2026 edition)
 
-These are lower bounds: a hand check found the scan is right 92% of the time when it reports something, but catches only about half of what apps really use (see [How it works](#how-it-works)).
+**Read every share as a lower bound.** In a hand check of 30 apps, 92% of findings were right, but the scan found only 49% of the technologies those apps use (see [How it works](#how-it-works)).
 
 - **AI is in 18% of apps, and rarely locked to one vendor.** 182 apps integrate an AI provider. OpenAI leads (15% of all apps), then Anthropic (8.8%) and OpenRouter (6.2%). 64% of the AI-enabled apps support two or more providers, and 25 can run on a local model through Ollama.
 - **PostgreSQL is the default database.** It is in 36% of apps, ahead of SQLite (23%) and MySQL (20%). 295 apps support more than one database.
@@ -22,12 +22,25 @@ These are lower bounds: a hand check found the scan is right 92% of the time whe
 
 Every app has its own page with an architecture map and the evidence for each technology, and every technology has a page listing the apps that use it.
 
+## Look at it yourself
+
+The scans are in this repository, so you can rebuild every count and the whole site in a minute. You need Node 22 or later, and nothing to install:
+
+```bash
+git clone https://github.com/AnshumaanSinghh/stack-census.git
+cd stack-census
+npm run build      # recounts data/scans/ and writes the site to dist/
+npm test
+```
+
+Then open `dist/index.html` in a browser. To work with the numbers directly, open [`data/apps.csv`](data/apps.csv) or [`data/technologies.csv`](data/technologies.csv) in a spreadsheet.
+
 ## How it works
 
 1. **The apps.** Every app in [awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted-data) whose source is a GitHub repository, not archived or a fork, updated in the last 12 months. The 1,000 with the most stars are in the census, each pinned to a commit.
 2. **The map.** Each repository is downloaded at that commit (no history, media or binaries) and mapped by [Stackmap](https://github.com/AnshumaanSinghh/Stackmap): deterministic static analysis of manifests, imports, docker-compose, Kubernetes, Terraform, env templates and ORM config against a catalog of 500+ technologies. No AI model, and nothing from the repositories is run.
 3. **The counts.** An app *uses* a technology when its code imports it, its configuration sets it up, or it runs as a service. Dependencies that are declared but never imported are counted separately.
-4. **The check.** Three checkers verified 30 random apps by hand: 92% of the 124 findings were correct (114), but the scan caught only about half (49%) of the technologies those apps really use. So every share is a lower bound: the real numbers are higher.
+4. **The check.** Three checkers verified 30 random apps by hand, in ten core categories such as databases, AI, email and payments. 92% of the findings were right (114 of 124), but the scan found only 49% of the technologies those apps use (114 of 231). So read the shares as lower bounds: the real numbers are probably higher.
 
 Full definitions and limits: [methodology](https://anshumaansinghh.github.io/stack-census/methodology.html).
 
@@ -46,19 +59,16 @@ Full definitions and limits: [methodology](https://anshumaansinghh.github.io/sta
 
 Code is MIT. Data is CC BY-SA 4.0; the app list comes from awesome-selfhosted (CC BY-SA 3.0).
 
-## Reproduce it
+## Run a new census
 
-Node 22 or later.
+This starts over with today's stars and commits, and **replaces the published sample and scans** in `data/`. To check the published numbers, use [Look at it yourself](#look-at-it-yourself) instead.
 
 ```bash
-git clone https://github.com/AnshumaanSinghh/stack-census
-cd stack-census
 npm install --no-save stackmap-cli@1.0.1
 
 npm run select     # rebuild the sample from awesome-selfhosted (needs a GitHub token: GITHUB_TOKEN or gh auth)
 npm run scan       # download and map every app; resumable, about 30 GB of downloads
 npm run build      # data/census.json and the site in dist/
-npm test
 ```
 
 Found something wrong about an app? [Open an issue](https://github.com/AnshumaanSinghh/stack-census/issues) with the app and what the code really uses. Missed technologies are usually a one-line addition to Stackmap's catalog.
